@@ -57,11 +57,23 @@ Image-search downloads are resized previews; some are only 500px wide. Replace w
 
 Selected footage: Tima Miroshnichenko, “People Cleaning a House”, Pexels: https://www.pexels.com/video/people-cleaning-a-house-6195513/ (20 seconds, free Pexels licence).
 
-The source page was verified, but downloading from `videos.pexels.com` failed with an outbound TLS/network error. **No fake or zero-byte `expectations.mp4` was created.** The page has a labelled placeholder and link to the selected source. Download the clip under its licence and save it as `public/videos/expectations.mp4`. The player is already wired for muted in-view playback, pause when out of view, reduced-motion manual playback, captions and sound toggling. `expectations.vtt` supplies an original visual-description caption track; review it against any replacement clip.
+The source page was verified, but downloading from `videos.pexels.com` failed with an outbound TLS/network error. **No fake or zero-byte `expectations.mp4` was created.** The current player has a labelled missing-file placeholder; the verified source link is recorded here. Download the clip under its licence and save it as `public/videos/expectations.mp4`. The player is already wired for muted in-view playback, pause when out of view, reduced-motion manual playback, captions and sound toggling. `expectations.vtt` supplies an original visual-description caption track; review it against any replacement clip.
 
-## Interactive footer update
+## Previous interactive footer update (superseded)
 
 - `src/components/FooterLandscape.tsx`: original hand-authored filled SVG composition for Castiel (layered hills, three trees, small clouds and a house). No stock landscape or reference artwork is used by the current footer. The old photographic source files remain for historical captures; they are not imported by the new footer.
 - `src/footer.css`: original CSS radial mesh and tiny inline SVG turbulence texture, generated natively; no external texture or animation/canvas library.
 - Footer logo reuses the supplied `public/brand/castiel-logo.png`; typography reuses the existing self-hosted Bricolage Grotesque and Outfit. Interface icons use the existing Lucide package; the X mark is a simple inline brand vector, rendered only if a verified account is configured. No social accounts were invented.
 - Reference check: `refs/next-build/footer-ref.png` is the earlier photographic Opnest composition. It is not the filled-vector/glass reference described in the latest written brief. No new matching image was attached or found; the new footer follows the detailed written composition, not a falsely claimed pixel match.
+
+
+## Fixes and partner page
+
+- User-supplied design references are saved under `refs/fixes-partner/` (navbar tag, chat bubble, footer layouts/gradient, button and partner references). They are design references, not website photography.
+- Current footer: native WebGL column/grain shader supplied in the user brief, integrated in `src/components/FooterGradient.tsx`; CSS fallback in `src/footer.css`. No image generator, external shader library or stock landscape is used by this footer. Historical SVG/glass components are unmounted.
+- Founder portrait slots remain explicitly `[CONFIRM]`. `editorial/dominion.jpg` is a historical stock photo, **not** Dominion Castiel; it is not used as a founder portrait. No unidentified uploaded portrait was labelled as a founder.
+- Local player posters reuse `cleaner-home.jpg` (intro), `cleaning-care.jpg` (expectations), and `home-4.jpg` (company), credited above. Stills do not imply working video playback or endorsement.
+- Exact verified Pexels candidate: Tima Miroshnichenko, 20 seconds, “People Cleaning a House”: https://www.pexels.com/video/people-cleaning-a-house-6195513/ ; licence https://www.pexels.com/license/ ; attempted MP4 https://videos.pexels.com/video-files/6195513/6195513-uhd_1440_2560_25fps.mp4 . Download failed with TLS/SSL exit 35. No clip bundled.
+- Alternative Mixkit candidate discovered in https://mixkit.co/free-stock-video/cleaning/ : https://mixkit.co/free-stock-video/woman-cleaning-her-house-in-detail-21380/ ; collection licence link https://mixkit.co/license/#videoFree . Attempted MP4 https://assets.mixkit.co/videos/preview/mixkit-woman-cleaning-her-house-in-detail-21380-large.mp4 failed with the same TLS/SSL exit 35. Individual clip licence/details still need confirmation before use. No clip bundled.
+- All three requested real MP4s remain absent. VTT tracks are original sample descriptions and **must be reviewed/replaced against the final footage**, including spoken captions if any. No downloaded source or successful real-footage playback is claimed.
+- `tests/fixtures/player-test-h264.mp4`: original 3-second FFmpeg testsrc2 pattern plus sine audio, generated solely for isolated player tests, not footage, never served by the production site. FFmpeg was obtained temporarily through PyPI imageio-ffmpeg; its binary and build tools remain ignored in `.cache/`, not repository/application dependencies.

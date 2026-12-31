@@ -7,6 +7,7 @@ const routes = [
   ["/company/contact", "Let’s talk"],
   ["/privacy", "Privacy policy"],
   ["/terms", "Terms of service"],
+  ["/become-a-partner", "Help us build"],
 ];
 for (const [path, title] of routes) {
   test(`${path} serves readable HTML and metadata without JavaScript and hydrates at both sizes`, async ({
@@ -43,7 +44,7 @@ for (const [path, title] of routes) {
     page.on("console", (message) => {
       if (
         message.type() === "error" &&
-        !/\/videos\/(intro|expectations)\.(mp4|vtt)$/.test(
+        !/\/videos\/(intro|expectations|company)\.(mp4|vtt)$/.test(
           message.location().url,
         )
       )
@@ -90,9 +91,8 @@ test("shared navigation, contact, footer and legal destinations are honest and r
     nav.getByRole("link", { name: "Home", exact: true }),
   ).toHaveAttribute("aria-current", "page");
   await expect(nav.getByText("We’re hiring", { exact: true })).toBeVisible();
-  await expect(page.locator(".site-nav .black-button")).toHaveCSS(
-    "background-color",
-    "rgb(17, 20, 25)",
+  await expect(page.locator(".site-nav .dashboard-button")).toHaveText(
+    "Dashboard",
   );
   const footer = page.getByRole("contentinfo");
   for (const name of ["Quick links", "Company", "Legal"])

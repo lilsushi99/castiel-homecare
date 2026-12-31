@@ -37,13 +37,6 @@ const samples: PublicActivity[] = [
     sample: true,
   },
   {
-    id: "sample-4",
-    type: "paid",
-    firstName: "Ada",
-    area: "Ogudu",
-    sample: true,
-  },
-  {
     id: "sample-5",
     type: "arrived",
     firstName: "Kemi",

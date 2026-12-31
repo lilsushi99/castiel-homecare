@@ -8,5 +8,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/for-cleaners",
     "/company",
     "/company/contact",
+    "/become-a-partner",
   ].map((path) => ({ url: new URL(path, siteOrigin).href }));
 }

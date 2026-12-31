@@ -1,8 +1,7 @@
 import Link from "next/link";
 import { Instagram } from "lucide-react";
 import { CastielMark } from "./BrandMark";
-import { FooterLandscape } from "./FooterLandscape";
-import { FooterGlass } from "./FooterGlass";
+import { FooterGradient } from "./FooterGradient";
 import { contactDetails } from "../lib/contact";
 
 const groups = [
@@ -20,7 +19,7 @@ const groups = [
     label: "Company",
     links: [
       ["Our story", "/company#about"],
-      ["Become a partner", "/company#partner"],
+      ["Become a partner", "/become-a-partner"],
       ["Contact", "/company/contact"],
     ],
   },
@@ -52,25 +51,66 @@ export function FooterSection() {
   const instagram = socialUrl(contactDetails.instagram, "instagram.com");
   const x = socialUrl(contactDetails.x, "x.com");
   return (
-    <footer
-      className="site-footer"
-      data-footer-motion="paused"
-      aria-label="Castiel footer"
-    >
-      <div className="footer-mesh" aria-hidden="true">
-        <div />
-        <div />
-        <div />
-        <div />
-      </div>
-      <FooterLandscape />
+    <footer className="site-footer" aria-label="Castiel footer">
+      <FooterGradient />
       <div className="footer-links page-width">
         <div className="footer-intro">
           <Link href="/" className="brand-link" aria-label="Castiel home">
             <CastielMark className="h-10 w-10 rounded-lg" />
             <span className="font-display">Castiel</span>
           </Link>
-          <p>Trusted home cleaning for a cleaner, healthier, happier home.</p>
+          <p>Home care, thoughtfully arranged.</p>
+          {instagram || x ? (
+            <nav
+              className="footer-socials"
+              aria-label="Castiel social accounts"
+            >
+              {instagram && (
+                <a
+                  href={instagram}
+                  aria-label="Castiel on Instagram"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <Instagram size={20} />
+                </a>
+              )}
+              {x && (
+                <a
+                  href={x}
+                  aria-label="Castiel on X"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <svg
+                    width="19"
+                    height="19"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    aria-hidden="true"
+                  >
+                    <path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3L12 14.6 5.5 22H2.3l7.4-8.5L1.2 2h6.5l4.5 6.6L18.9 2Zm-1.1 18h1.7L6.8 3.9H5L17.8 20Z" />
+                  </svg>
+                </a>
+              )}
+            </nav>
+          ) : (
+            <div
+              className="footer-socials footer-social-pending"
+              aria-label="Social accounts awaiting confirmation"
+            >
+              <span
+                role="img"
+                aria-label="Instagram account [CONFIRM]"
+                title="Instagram [CONFIRM]"
+              >
+                <Instagram size={19} />
+              </span>
+              <span className="footer-social-note">
+                Social accounts [CONFIRM]
+              </span>
+            </div>
+          )}
         </div>
         {groups.map((group) => (
           <nav key={group.title} aria-label={group.label}>
@@ -91,45 +131,11 @@ export function FooterSection() {
           </nav>
         ))}
       </div>
-      <FooterGlass />
-      <div className="footer-bottom page-width">
-        <p>© {new Date().getFullYear()} Castiel. All rights reserved.</p>
-        {instagram || x ? (
-          <nav className="footer-socials" aria-label="Castiel social accounts">
-            {instagram && (
-              <a
-                href={instagram}
-                aria-label="Castiel on Instagram"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <Instagram size={20} />
-              </a>
-            )}
-            {x && (
-              <a
-                href={x}
-                aria-label="Castiel on X"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <svg
-                  width="19"
-                  height="19"
-                  viewBox="0 0 24 24"
-                  fill="currentColor"
-                  aria-hidden="true"
-                >
-                  <path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3L12 14.6 5.5 22H2.3l7.4-8.5L1.2 2h6.5l4.5 6.6L18.9 2Zm-1.1 18h1.7L6.8 3.9H5L17.8 20Z" />
-                </svg>
-              </a>
-            )}
-          </nav>
-        ) : (
-          <p className="footer-social-pending">
-            Social accounts <span>[CONFIRM]</span>
-          </p>
-        )}
+      <p className="footer-copyright page-width">
+        © {new Date().getFullYear()} Castiel
+      </p>
+      <div className="footer-name">
+        <span>CASTIEL</span>
       </div>
     </footer>
   );

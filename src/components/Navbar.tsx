@@ -18,7 +18,7 @@ const links = [
   ["/find-a-cleaner", "Find a cleaner"],
   ["/for-cleaners", "For cleaners"],
   ["/company", "Company"],
-  ["/company#partner", "Become a partner"],
+  ["/become-a-partner", "Become a partner"],
 ];
 export function Navbar() {
   const path = usePathname();
@@ -29,6 +29,7 @@ export function Navbar() {
     <Link
       key={href}
       href={href}
+      className={title === "For cleaners" ? "nav-cleaner-link" : undefined}
       onClick={() => setOpen(false)}
       aria-current={
         path === href || (href === "/company" && path.startsWith("/company/"))
@@ -57,10 +58,10 @@ export function Navbar() {
             {navigation}
           </nav>
           <button
-            className="black-button nav-signin"
+            className="dashboard-button nav-signin"
             onClick={() => setSignIn(true)}
           >
-            Sign in
+            Dashboard
           </button>
           <button
             className="mobile-menu-trigger"
@@ -88,26 +89,26 @@ export function Navbar() {
             {navigation}
           </nav>
           <button
-            className="black-button"
+            className="dashboard-button"
             onClick={() => {
               setOpen(false);
               setSignIn(true);
             }}
           >
-            Sign in
+            Dashboard
           </button>
         </SheetContent>
       </Sheet>
       <Dialog open={signIn} onOpenChange={setSignIn}>
         <DialogContent className="site-dialog">
-          <DialogTitle>Welcome back</DialogTitle>
+          <DialogTitle>Dashboard login preview</DialogTitle>
           <DialogDescription>
             Account access is a preview. Start a cleaner request to try the mock
             sign-in flow. No password is collected and no account is created.
           </DialogDescription>
           <Link
             href="/find-a-cleaner#request"
-            className="black-button"
+            className="dashboard-button"
             onClick={() => setSignIn(false)}
           >
             Continue to my request <ArrowUpRight size={17} />

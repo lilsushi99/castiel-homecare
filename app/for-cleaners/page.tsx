@@ -6,6 +6,8 @@ import { FooterSection } from "@/src/components/FooterSection";
 import { CleanerApplication } from "@/src/components/CleanerApplication";
 import { CleanerSteps } from "@/src/components/CleanerSteps";
 import { ExpectationsVideo } from "@/src/components/ExpectationsVideo";
+import { PageSupport } from "@/src/components/PageSupport";
+import { FaqSection } from "@/src/components/FaqSection";
 import { SectionHeader } from "@/src/components/SectionHeader";
 export const metadata: Metadata = {
   title: "Build your cleaning career — Castiel",
@@ -147,8 +149,43 @@ export default function ForCleanersPage() {
           <ExpectationsVideo />
         </section>
         <CleanerApplication />
+        <FaqSection
+          items={[
+            {
+              question: "Who can apply?",
+              answer:
+                "[CONFIRM] Eligibility, minimum age, experience and service-area requirements will be published before applications open.",
+            },
+            {
+              question: "Do agencies qualify?",
+              answer:
+                "[CONFIRM] Agency eligibility, team checks and onboarding arrangements are awaiting confirmation.",
+            },
+            {
+              question: "Why do you need my NIN?",
+              answer:
+                "Identity verification is intended to help establish who is entering a customer's home. This preview does not collect NIN. [CONFIRM] The lawful basis, verification provider, encrypted handling and retention policy must be approved before a separate verification step is launched.",
+            },
+            {
+              question: "How are jobs matched?",
+              answer:
+                "[CONFIRM] Matching rules, location coverage and availability requirements are being finalised. The current site demonstrates a simulated match, not a live job offer.",
+            },
+            {
+              question: "When and how do I get paid?",
+              answer:
+                "[CONFIRM] Payout timing, payment method, fees and dispute arrangements will be confirmed before live work begins.",
+            },
+            {
+              question: "Do I need my own supplies?",
+              answer:
+                "[CONFIRM] Equipment, cleaning-product and protective-supply requirements will be shared before a job is accepted.",
+            },
+          ]}
+        />
       </main>
       <FooterSection />
+      <PageSupport />
     </>
   );
 }

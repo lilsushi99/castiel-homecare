@@ -1,3 +1,5 @@
+> **Current fixes/partner update:** See [FIXES-PARTNER.md](FIXES-PARTNER.md) and `fixes-partner/checks.json` for the latest scope, screenshots and integration blockers. Older QA/deployment notes below are historical.
+
 # Latest: interactive footer
 
 See [FOOTER.md](FOOTER.md) for the current footer implementation, pointer/touch/keyboard verification, responsive screenshots and reference limitation. It supersedes the Parts 2–5 photographic footer only; the older results below remain historical.
@@ -125,3 +127,16 @@ The installed upstream skill sources are preserved byte-for-byte with their lock
 7. **No deployment or push requested/performed.** Changes are committed locally on the fixed Arena branch. The existing npm scripts and Vercel build configuration are ready for a later deployment.
 
 Authored-code whitespace validation excludes `.agents/**` and the verbatim upstream `app/fonts/*LICENSE.txt` files, which contain pre-existing CRLF/trailing whitespace. Licences and skill sources are not reformatted.
+
+
+## Final fixes/partner verification — 2026-12-31
+
+- `npm run lint`: PASS (Next type generation and TypeScript).
+- `npm run build`: PASS, eight public page routes plus metadata/not-found routes.
+- Final exact `TEST_PRODUCTION=1 npm test`: **37/37 PASS**, 1.8 minutes. Includes unchanged booking/privacy regression coverage, anonymous SDK lifecycle boundary, scoped placeholder/navigation, navbar alignment, cleaner FAQ, Company/partner structure, shader fallback and desktop/mobile synthetic H.264 player-contract tests.
+- Final production capture: all eight routes at **1440×1000** and **390×1000**, 32 full/top page PNGs plus two footer closeups in `fixes-partner/`; **zero axe A/AA violations, zero page exceptions, zero horizontal overflow** in all 16 cases (`checks.json`).
+- Activity development capture: full **11-second cycle** at both widths; assertions passed for settled 1/2/3/3/3 cards, fixed heights, stack above phone and timer stopped for 10 hidden seconds. Two H.264 recordings plus raw geometry JSON saved. Samples are labelled illustrative and stay off in production.
+- Exact hash comparison passed for unchanged HowCastielWorksSection (`0b46238fc539790ae114face57442e10b838c8fa`), ServicesSection (`142c6edd68782d99f4cd23d38bd577dcd2f8a8e4`) and src/FindCleanerPage (`61f7e35ff76583a3056d1a8aedd258a03cdbbf93`).
+- Authored-source `git diff --check`: PASS. Upstream skill/license exclusions retained.
+- Real media acceptance remains **BLOCKED**, not passed: three absent MP4s, Pexels/Mixkit binary hosts fail TLS. Playback tests used a test-only synthetic fixture, not real people footage. App ID, Calendly, verified portraits and business-policy confirmations are also outstanding. See FIXES-PARTNER.md and CREDITS.md.
+- This update is committed/pushed to the existing PR branch only. No new production deployment or main merge was requested/performed. The sandbox preview serves the verified production build.

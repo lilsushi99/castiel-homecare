@@ -70,9 +70,9 @@ test("cleaner hero has six asymmetric tiles, flush labels, no fake count and bot
     .last()
     .click();
   await expect(page).toHaveURL(/#apply$/);
-  await expect(page.locator(".video-missing")).toContainText(
-    "expectations.mp4",
-  );
+  await expect(
+    page.locator(".expectations-video .video-missing"),
+  ).toContainText("expectations.mp4");
 });
 
 test("home hero setting hides icons; recruiting has two images on desktop and one on mobile; Services still available", async ({

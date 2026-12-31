@@ -1,3 +1,5 @@
+> **Superseded:** This document records the previous glass/hills footer. The newer fixes/partner brief replaces it with the column/grain shader footer. Current implementation and limitations: [FIXES-PARTNER.md](FIXES-PARTNER.md).
+
 # Interactive Castiel footer
 
 ## Quality bar and scope
