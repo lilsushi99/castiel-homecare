@@ -1,0 +1,6 @@
+{
+  "name": "Kasteer",
+  "description": "Home and office cleaning agency hero showcase featuring an interactive dot-matrix canvas, four-step booking flow, and live booking updates.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
