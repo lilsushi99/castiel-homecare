@@ -100,7 +100,7 @@ for (const [name, route] of routes)
         path: `${output}/activities-${width}.png`,
         animations: "disabled",
       });
-      await page.locator(".footer-landscape").screenshot({
+      await page.locator(".castiel-footer-landscape").screenshot({
         path: `${output}/footer-art-${width}.png`,
         animations: "disabled",
       });

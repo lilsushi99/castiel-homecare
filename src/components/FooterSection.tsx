@@ -1,75 +1,135 @@
-import Image from "next/image";
 import Link from "next/link";
+import { Instagram } from "lucide-react";
 import { CastielMark } from "./BrandMark";
+import { FooterLandscape } from "./FooterLandscape";
+import { FooterGlass } from "./FooterGlass";
+import { contactDetails } from "../lib/contact";
 
 const groups = [
   {
-    title: "Quick links",
+    title: "Quick Links",
+    label: "Quick links",
     links: [
       ["Find a cleaner", "/find-a-cleaner"],
       ["For cleaners", "/for-cleaners"],
-      ["Become a partner", "/company#partner"],
+      ["Services", "/#services"],
     ],
   },
   {
     title: "Company",
+    label: "Company",
     links: [
-      ["About", "/company#about"],
-      ["FAQ", "/#faq"],
+      ["Our story", "/company#about"],
+      ["Become a partner", "/company#partner"],
       ["Contact", "/company/contact"],
     ],
   },
   {
     title: "Legal",
+    label: "Legal",
     links: [
       ["Privacy policy", "/privacy"],
       ["Terms of service", "/terms"],
     ],
   },
 ];
+
+// No placeholders masquerading as social links. Enable only confirmed account URLs.
+function socialUrl(value: string | null, host: string) {
+  try {
+    const url = new URL(value || "");
+    return url.protocol === "https:" &&
+      [host, `www.${host}`].includes(url.hostname) &&
+      url.pathname !== "/"
+      ? url.href
+      : null;
+  } catch {
+    return null;
+  }
+}
+
 export function FooterSection() {
+  const instagram = socialUrl(contactDetails.instagram, "instagram.com");
+  const x = socialUrl(contactDetails.x, "x.com");
   return (
-    <footer className="site-footer">
+    <footer
+      className="site-footer"
+      data-footer-motion="paused"
+      aria-label="Castiel footer"
+    >
+      <div className="footer-mesh" aria-hidden="true">
+        <div />
+        <div />
+        <div />
+        <div />
+      </div>
+      <FooterLandscape />
       <div className="footer-links page-width">
         <div className="footer-intro">
-          <Link href="/" className="brand-link">
-            <CastielMark className="h-9 w-9 rounded-lg" />
+          <Link href="/" className="brand-link" aria-label="Castiel home">
+            <CastielMark className="h-10 w-10 rounded-lg" />
             <span className="font-display">Castiel</span>
           </Link>
-          <p>
-            Home cleaning arranged in minutes,
-            <br />
-            so your weekends stay yours.
-          </p>
-          <p className="copyright">© {new Date().getFullYear()} Castiel</p>
+          <p>Trusted home cleaning for a cleaner, healthier, happier home.</p>
         </div>
         {groups.map((group) => (
-          <nav key={group.title} aria-label={group.title}>
+          <nav key={group.title} aria-label={group.label}>
             <h2>{group.title}</h2>
-            {group.links.map(([label, href]) => (
-              <Link key={href} href={href}>
-                {label}
-              </Link>
-            ))}
+            <ul>
+              {group.links.map(([label, href]) => (
+                <li key={href}>
+                  <Link href={href}>{label}</Link>
+                </li>
+              ))}
+              {group.title === "Legal" && (
+                <li className="footer-unpublished">
+                  <span>Cookie policy</span>
+                  <span>Not published yet</span>
+                </li>
+              )}
+            </ul>
           </nav>
         ))}
       </div>
-      <div className="footer-landscape" aria-hidden="true">
-        <Image
-          src="/images/editorial/hills-sky.jpg"
-          alt=""
-          fill
-          sizes="100vw"
-          className="footer-sky"
-        />
-        <span className="footer-wordmark">Castiel</span>
-        <Image
-          src="/images/editorial/front-hill.png"
-          alt=""
-          fill
-          sizes="100vw"
-          className="footer-front"
-        />
+      <FooterGlass />
+      <div className="footer-bottom page-width">
+        <p>© {new Date().getFullYear()} Castiel. All rights reserved.</p>
+        {instagram || x ? (
+          <nav className="footer-socials" aria-label="Castiel social accounts">
+            {instagram && (
+              <a
+                href={instagram}
+                aria-label="Castiel on Instagram"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Instagram size={20} />
+              </a>
+            )}
+            {x && (
+              <a
+                href={x}
+                aria-label="Castiel on X"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg
+                  width="19"
+                  height="19"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  aria-hidden="true"
+                >
+                  <path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3L12 14.6 5.5 22H2.3l7.4-8.5L1.2 2h6.5l4.5 6.6L18.9 2Zm-1.1 18h1.7L6.8 3.9H5L17.8 20Z" />
+                </svg>
+              </a>
+            )}
+          </nav>
+        ) : (
+          <p className="footer-social-pending">
+            Social accounts <span>[CONFIRM]</span>
+          </p>
+        )}
       </div>
     </footer>
   );

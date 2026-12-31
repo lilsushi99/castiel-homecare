@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { siteOrigin } from "@/src/lib/site";
 import "@/src/index.css";
 import "@/src/site.css";
+import "@/src/footer.css";
 
 // Exact existing WOFF2 files: no font substitution, build-time Google fetch or browser hotlink.
 const bricolage = localFont({

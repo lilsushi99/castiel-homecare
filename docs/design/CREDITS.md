@@ -58,3 +58,10 @@ Image-search downloads are resized previews; some are only 500px wide. Replace w
 Selected footage: Tima Miroshnichenko, “People Cleaning a House”, Pexels: https://www.pexels.com/video/people-cleaning-a-house-6195513/ (20 seconds, free Pexels licence).
 
 The source page was verified, but downloading from `videos.pexels.com` failed with an outbound TLS/network error. **No fake or zero-byte `expectations.mp4` was created.** The page has a labelled placeholder and link to the selected source. Download the clip under its licence and save it as `public/videos/expectations.mp4`. The player is already wired for muted in-view playback, pause when out of view, reduced-motion manual playback, captions and sound toggling. `expectations.vtt` supplies an original visual-description caption track; review it against any replacement clip.
+
+## Interactive footer update
+
+- `src/components/FooterLandscape.tsx`: original hand-authored filled SVG composition for Castiel (layered hills, three trees, small clouds and a house). No stock landscape or reference artwork is used by the current footer. The old photographic source files remain for historical captures; they are not imported by the new footer.
+- `src/footer.css`: original CSS radial mesh and tiny inline SVG turbulence texture, generated natively; no external texture or animation/canvas library.
+- Footer logo reuses the supplied `public/brand/castiel-logo.png`; typography reuses the existing self-hosted Bricolage Grotesque and Outfit. Interface icons use the existing Lucide package; the X mark is a simple inline brand vector, rendered only if a verified account is configured. No social accounts were invented.
+- Reference check: `refs/next-build/footer-ref.png` is the earlier photographic Opnest composition. It is not the filled-vector/glass reference described in the latest written brief. No new matching image was attached or found; the new footer follows the detailed written composition, not a falsely claimed pixel match.

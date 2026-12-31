@@ -27,7 +27,7 @@ Extracted from `src/index.css`, `src/App.tsx` and the existing components. Read 
 | --line         | #dfe4ec | Form and card edges         |
 | --danger       | #b42318 | Validation errors           |
 
-Other existing surfaces: service wash #eef3ff, about background #5258f2. Gradients are confined to the explicitly requested process illustrations, cleaner-career tiles and existing approved styling; no gradient text or decorative step numbers.
+Other existing surfaces: service wash #eef3ff, about background #5258f2. Gradients are confined to the explicitly requested process illustrations, cleaner-career tiles, continuous interactive-footer mesh and existing approved styling; no gradient text or decorative step numbers.
 
 ## Typography
 
@@ -70,8 +70,12 @@ Square blue pixels dissolve from the top into a centred heading. One illustrated
 
 ## Parts 2–5 additions
 
-- Shared actual supplied Castiel logo, sticky glass navigation, solid black Sign in, Home, For cleaners hiring tag and real destinations. Footer has three link groups and a large white wordmark masked by a separate photographic hill layer.
+- Shared actual supplied Castiel logo, sticky glass navigation, solid black Sign in, Home, For cleaners hiring tag and real destinations. The newer footer brief supersedes the photographic footer: one continuous radial mesh, original filled SVG hills/house/trees, brand plus three divided navigation groups, a monumental uppercase wordmark beneath native masked frosted glass, then copyright/socials. See FOOTER.md.
 - `src/lib/settings.ts`: `showHeroIcons: false`; illustrative public activity is forcibly off in production. `activity-store.ts` stores only consented first name/coarse area in memory, never raw request fields.
 - About inline images use three original clay avatar illustrations and locally sourced rotating interior photographs. Subtle 5-second photo replacement and hover split; no motion for reduced-motion users.
 - Cleaner careers hero follows the asymmetrical three-column reference, with six tiles and flush-left name labels; all portrait identities are explicitly illustrative. Four gradient UI stories lead to a wide video/player placeholder and a preview-only application.
 - Body, form and focus colours retain the original AA tokens. Gradients, glass navigation and the specified violet grid are explicit brief exceptions to the Unvibe defaults. Fonts are retained for brand continuity.
+
+## Interactive footer (current)
+
+The explicit new brief permits one atmospheric radial mesh, filled vector landscape and frosted-glass cleaning interaction. This is a scoped exception to the default no-gradients/glass rule; it does not change the rest of the site. `src/footer.css` owns footer-only styles. Bricolage Grotesque at normal width, 800 weight is retained for the large uppercase wordmark, Outfit for readable links. Footer ink `#24213c`, muted `#424354`, hover `#44338a`; original primary blue focus rings. The keyboard button and reduced-motion alternative must remain alongside pointer/touch wiping. Native vertical touch scrolling must never be prevented. Cookie/social destinations must not be invented.

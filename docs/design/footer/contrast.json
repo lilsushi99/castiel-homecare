@@ -1,0 +1,38 @@
+[
+  {
+    "label": "Primary text",
+    "foreground": "#24213c",
+    "background": "#b9b2e5",
+    "ratio": 7.78
+  },
+  {
+    "label": "Supporting links",
+    "foreground": "#424354",
+    "background": "#b9b2e5",
+    "ratio": 4.88
+  },
+  {
+    "label": "Hover links",
+    "foreground": "#44338a",
+    "background": "#b9b2e5",
+    "ratio": 5.06
+  },
+  {
+    "label": "Focus ring",
+    "foreground": "#2c46d1",
+    "background": "#b9b2e5",
+    "ratio": 3.64
+  },
+  {
+    "label": "Revealed large wordmark",
+    "foreground": "#382c6b",
+    "background": "#b9b2e5",
+    "ratio": 6.07
+  },
+  {
+    "label": "Control border",
+    "foreground": "#625b78",
+    "background": "#b9b2e5",
+    "ratio": 3.21
+  }
+]

@@ -92,3 +92,12 @@ TEST_PRODUCTION=1 npx playwright test tests/production.spec.ts tests/booking.spe
 ```
 
 The current booking flow supersedes the historical `capture-design.ts` and Part 1 comparison commands. Do not overwrite the migration baseline. Media provenance/download restrictions are in CREDITS.md; the missing video is deliberately a labelled placeholder, not a fabricated file.
+
+## Interactive footer
+
+No dependencies added. Native Canvas 2D generates a bounded alpha mask (720px wide maximum), used by CSS mask-image on one backdrop-filter layer. Passive Pointer Events + `touch-action: pan-y pinch-zoom` preserve vertical touch navigation. RequestAnimationFrame publishes at most 24 masks/second, only while marks are changing; observers stop animation offscreen/hidden. CSS radial mesh transforms are independently slow and pausable. See FOOTER.md for commands, QA and the reference limitation.
+
+```sh
+npx playwright test tests/footer.spec.ts
+npx tsx scripts/capture-footer.ts
+```

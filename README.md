@@ -2,6 +2,10 @@
 
 Next.js App Router, React, TypeScript and Tailwind CSS. Parts 2–5 add the shared brand navigation/footer, refreshed homepage, staged booking preview, cleaner careers/application page and company/contact pages. Services is unchanged.
 
+## Latest footer update
+
+The shared footer now uses one continuous animated mesh, original filled SVG hills and a native masked frosted-glass CASTIEL wordmark. Pointer/touch strokes clear soft trails; keyboard reveal/reset and reduced-motion controls are available. See [footer implementation and QA](docs/design/FOOTER.md). Existing navigation and other sections are unchanged by this footer update.
+
 ## Local development
 
 Node 22+ and npm:

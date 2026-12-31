@@ -1,0 +1,30 @@
+{
+  "320": {
+    "errors": [],
+    "viewport": 320,
+    "width": 320,
+    "maskWidth": "592",
+    "violations": []
+  },
+  "390": {
+    "errors": [],
+    "viewport": 390,
+    "width": 390,
+    "maskWidth": "720",
+    "violations": []
+  },
+  "834": {
+    "errors": [],
+    "viewport": 834,
+    "width": 834,
+    "maskWidth": "720",
+    "violations": []
+  },
+  "1440": {
+    "errors": [],
+    "viewport": 1440,
+    "width": 1440,
+    "maskWidth": "720",
+    "violations": []
+  }
+}

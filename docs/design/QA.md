@@ -1,3 +1,15 @@
+# Latest: interactive footer
+
+See [FOOTER.md](FOOTER.md) for the current footer implementation, pointer/touch/keyboard verification, responsive screenshots and reference limitation. It supersedes the Parts 2–5 photographic footer only; the older results below remain historical.
+
+- Lint/typecheck and production build pass; final production suite: **31 passed**.
+- Seven footer tests include mouse feathering/restoration, persistent reduced-motion strokes, real touch wiping/native scrolling, keyboard reveal/frost, pause/resume, resize/unmount cleanup, real link/anchor destinations and no fake policy/social links.
+- Responsive checks at 1440/834/600/390/320; capture report and 14 screenshots in `docs/design/footer/`. No axe violations or overflow detected in the recorded checks.
+- Original SVG landscape, existing fonts/logo, no added dependencies. Navigation and Services remain unchanged from `6f05865`.
+- No matching new reference attachment was available; exact visual parity with that unavailable image is not certified. Cookie policy is unpublished; social URLs are unconfirmed. No production redeploy as part of this PR task.
+
+---
+
 # Current status: Parts 2–5
 
 See [PARTS-2-5.md](PARTS-2-5.md) for the current verification, 1440px/390px screenshots of every changed page, and limitations. Earlier migration and booking results below are historical.
