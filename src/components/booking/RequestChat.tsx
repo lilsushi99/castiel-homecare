@@ -1,3 +1,5 @@
+"use client";
+
 import {
   useCallback,
   useEffect,
@@ -5,7 +7,7 @@ import {
   useState,
   type FormEvent,
 } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import {
   ArrowUp,
   ArrowRight,
@@ -25,6 +27,7 @@ import {
   Pause,
   Play,
 } from "lucide-react";
+import { useReducedMotion } from "../../hooks/useReducedMotion";
 import { CastielMark } from "../BrandMark";
 import { Input } from "../ui/input";
 import {
@@ -91,7 +94,8 @@ export function RequestChat({
   paused: boolean;
   onToggleMotion: () => void;
 }) {
-  const [answers, setAnswers] = useState<Answers>(readDraft);
+  const [answers, setAnswers] = useState<Answers>({});
+  const [draftReady, setDraftReady] = useState(false);
   const [editing, setEditing] = useState<AnswerKey | null>(null);
   const [draft, setDraft] = useState("");
   const [time, setTime] = useState("");
@@ -133,8 +137,12 @@ export function RequestChat({
   ).length;
 
   useEffect(() => {
-    setStorageOK(saveDraft(answers));
-  }, [answers]);
+    setAnswers(readDraft());
+    setDraftReady(true);
+  }, []);
+  useEffect(() => {
+    if (draftReady) setStorageOK(saveDraft(answers));
+  }, [answers, draftReady]);
   useEffect(() => () => abortRef.current?.abort(), []);
   useEffect(() => {
     setDraft(active ? (answers[active] ?? "") : "");
@@ -751,7 +759,7 @@ export function RequestChat({
           )}
         </div>
       </div>
-      {import.meta.env.DEV && (
+      {process.env.NODE_ENV === "development" && (
         <details className="demo-controls">
           <summary>Demo controls</summary>
           <label>

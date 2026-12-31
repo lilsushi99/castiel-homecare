@@ -1,3 +1,9 @@
+# Current status: Part 1 migration
+
+The application now uses Next.js App Router. See [MIGRATION-PART-1.md](MIGRATION-PART-1.md) for the current implementation, commands, 19 passing development tests, 7 passing production checks, and before/after screenshots. The original booking verification below is historical; its design ratios and integration limits remain applicable, but its Vite routing and preview commands are superseded.
+
+---
+
 # Find a cleaner — verification and handover
 
 Verified 2026-12-31 on branch `arena/14ff9e8c-castiel-homecare`.
@@ -88,3 +94,5 @@ The installed upstream skill sources are preserved byte-for-byte with their lock
 5. **Network restrictions:** ui.shadcn.com and the Playwright browser CDN are blocked here. The requested primitives were installed from the official shadcn GitHub source instead of its registry CLI; Chromium came from the npm-distributed test package. All five requested skills were installed. See TOOLKIT.md for exact commands and sources.
 6. **Testing scope:** automated Chromium checks and visual screenshot review, not a physical iPhone/Android, Safari/Firefox matrix or live screen-reader session. Automated accessibility checks are useful but do not replace an assistive-technology review.
 7. **No deployment or push requested/performed.** Changes are committed locally on the fixed Arena branch. The existing npm scripts and Vercel build configuration are ready for a later deployment.
+
+Authored-code whitespace validation excludes `.agents/**` and the verbatim upstream `app/fonts/*LICENSE.txt` files, which contain pre-existing CRLF/trailing whitespace. Licences and skill sources are not reformatted.

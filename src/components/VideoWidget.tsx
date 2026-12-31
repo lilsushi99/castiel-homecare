@@ -1,3 +1,5 @@
+"use client";
+
 import { useEffect, useRef, useState } from "react";
 import { Play, X, Volume2, VolumeX } from "lucide-react";
 
@@ -10,7 +12,14 @@ export function VideoWidget() {
   const [videoMissing, setVideoMissing] = useState(false);
   const [muted, setMuted] = useState(false);
   const modalVideoRef = useRef<HTMLVideoElement | null>(null);
+  const previewVideoRef = useRef<HTMLVideoElement | null>(null);
   const triggerRef = useRef<HTMLButtonElement | null>(null);
+
+  useEffect(() => {
+    // SSR can start loading media before React attaches onError. Preserve the
+    // existing missing-video placeholder even when that error already fired.
+    if (previewVideoRef.current?.error) setVideoMissing(true);
+  }, []);
 
   useEffect(() => {
     if (!expanded) return;
@@ -60,6 +69,7 @@ export function VideoWidget() {
             >
               {!videoMissing ? (
                 <video
+                  ref={previewVideoRef}
                   src={VIDEO_SRC}
                   muted
                   loop

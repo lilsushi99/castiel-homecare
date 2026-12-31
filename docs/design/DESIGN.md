@@ -33,7 +33,7 @@ Other existing surfaces: service wash #eef3ff, about background #5258f2. New gra
 
 - Headings: Bricolage Grotesque, weights 500–700. Its character is already part of the approved brand.
 - Everything else: Outfit, weights 300–700. Friendly, legible body and interface copy.
-- The original project loaded these faces through Google Fonts. They are now self-hosted from Fontsource variable WOFF2 files with the same family names and display=swap; the display face is preloaded. No font substitution.
+- The original project loaded these faces through Google Fonts. They are now self-hosted with next/font/local using the exact previous Fontsource variable WOFF2 files, CSS token variables and display=swap; both faces are preloaded. No font substitution.
 - Display tracking -0.02em to -0.03em; heading leading 1.05–1.2; body leading 1.5–1.65.
 - Existing section headings 30px mobile / 38px desktop; body 14–16px. Booking text inputs at least 16px to prevent iOS zoom.
 

@@ -1,11 +1,15 @@
+"use client";
+
+import ICON_SPRAY from "@/public/images/castiel_icon_spray.png";
+import ICON_SUN from "@/public/images/castiel_icon_sun.png";
+import Image from "next/image";
 import { Navbar } from "./components/Navbar";
-import { useState, KeyboardEvent } from "react";
+import { useState, type KeyboardEvent, type ReactNode } from "react";
 import { ChevronRight, ListChecks, Clock, Star } from "lucide-react";
 import { GoogleMark } from "./components/BrandMark";
 import { PixelGridBackground } from "./components/PixelGridBackground";
 import { HowItWorksPanel } from "./components/HowItWorksPanel";
 import { RecentBookingsPanel } from "./components/RecentBookingsPanel";
-import { AboutSection } from "./components/AboutSection";
 import { HowCastielWorksSection } from "./components/HowCastielWorksSection";
 import { ServicesSection, type ServiceKey } from "./components/ServicesSection";
 import { BecomeCleanerSection } from "./components/BecomeCleanerSection";
@@ -16,12 +20,9 @@ import { BookingModal } from "./components/BookingModal";
 import { SimpleActionModal, type ActionModalMode } from "./components/SimpleActionModal";
 import { VideoWidget } from "./components/VideoWidget";
 
-const ICON_SPRAY = "/src/assets/images/castiel_icon_spray.png";
-const ICON_SUN = "/src/assets/images/castiel_icon_sun.png";
-
 type ShowcaseTab = "how-it-works" | "recent-activities";
 
-export default function App() {
+export default function App({ about }: { about: ReactNode }) {
   const [activeTab, setActiveTab] = useState<ShowcaseTab>("how-it-works");
   const [bookingOpen, setBookingOpen] = useState(false);
   const [selectedService, setSelectedService] = useState<ServiceKey>("standard");
@@ -78,7 +79,8 @@ export default function App() {
 
                 <h1 className="font-display max-w-[16.5ch] text-left text-balance text-[clamp(2.35rem,4.7vw,3.9rem)] font-semibold leading-[1.08] tracking-[-0.035em] text-[#0f1620]">
                   Let us handle{" "}
-                  <img
+                  <Image
+                    quality={100}
                     src={ICON_SPRAY}
                     alt=""
                     aria-hidden="true"
@@ -89,7 +91,8 @@ export default function App() {
                     cleaning
                   </span>{" "}
                   while you take{" "}
-                  <img
+                  <Image
+                    quality={100}
                     src={ICON_SUN}
                     alt=""
                     aria-hidden="true"
@@ -214,7 +217,7 @@ export default function App() {
         </section>
 
         {/* 3. ABOUT */}
-        <AboutSection />
+        {about}
 
         {/* 4. HOW CASTIEL WORKS (12s single-timeline connected 3-box story) */}
         <HowCastielWorksSection />

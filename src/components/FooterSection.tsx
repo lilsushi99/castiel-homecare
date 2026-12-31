@@ -1,8 +1,8 @@
+import FOOTER_HILLS_BACK from "@/public/images/castiel_footer_hills_realistic_1798679348262.jpg";
+import FOOTER_HILLS_FRONT from "@/public/images/castiel_footer_front_hill.png";
+import FOOTER_DOODLES_IMAGE from "@/public/images/castiel_footer_doodles_cutout.png";
+import Image from "next/image";
 import { CastielMark } from "./BrandMark";
-
-const FOOTER_HILLS_BACK = "/src/assets/images/castiel_footer_hills_realistic_1798679348262.jpg";
-const FOOTER_HILLS_FRONT = "/src/assets/images/castiel_footer_front_hill.png";
-const FOOTER_DOODLES_IMAGE = "/src/assets/images/castiel_footer_doodles_cutout.png";
 
 export function FooterSection({
   onRequestCleaner,
@@ -176,7 +176,8 @@ export function FooterSection({
       <div className="relative -mt-4 w-full overflow-hidden">
         <div className="relative mx-auto h-[300px] w-full sm:h-[380px] lg:h-[460px]">
           {/* Layer 1: Realistic back sky, clouds, and distant hills */}
-          <img
+          <Image
+            quality={100}
             src={FOOTER_HILLS_BACK}
             alt="Rolling green sunlit grassy hills under a bright blue sky with soft clouds"
             referrerPolicy="no-referrer"
@@ -191,7 +192,8 @@ export function FooterSection({
 
           {/* Layer 2: 4 static crayon-style cleaners tucked behind the front hill crest */}
           <div className="pointer-events-none absolute inset-x-0 bottom-[6%] z-10 flex justify-center px-3 sm:bottom-[5%] sm:px-8 lg:bottom-[4%]">
-            <img
+            <Image
+              quality={100}
               src={FOOTER_DOODLES_IMAGE}
               alt="Hand-drawn crayon illustration of four Nigerian cleaners holding a mop, broom, cloth, and spray bottle behind green hills"
               referrerPolicy="no-referrer"
@@ -203,7 +205,8 @@ export function FooterSection({
           </div>
 
           {/* Layer 3: Realistic foreground grass hill transparent cutout */}
-          <img
+          <Image
+            quality={100}
             src={FOOTER_HILLS_FRONT}
             alt=""
             aria-hidden="true"

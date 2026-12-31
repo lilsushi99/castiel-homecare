@@ -2,6 +2,24 @@
 
 Before any UI work, read docs/design/DESIGN.md, TOOLKIT.md and the Unvibe rules. My written brief overrides them.
 
-Paths: `docs/design/TOOLKIT.md`, `docs/design/UNVIBE.md` (extracted from `docs/design/ai-design-kit.pdf`). Keep the approved homepage intact except changes explicitly requested. Reuse the existing framework, fonts, colours and components.
+Paths: `docs/design/TOOLKIT.md`, `docs/design/UNVIBE.md` (extracted from `docs/design/ai-design-kit.pdf`). Keep the approved homepage intact except changes explicitly requested. The Part 1 brief explicitly migrated Vite to Next.js App Router. Retain Next.js, the existing fonts, colours and components. Parts 2–5 are not implemented; do not start them unless requested.
 
 The booking flow is a local simulation. Never claim a production match without a real assigned cleaner. Do not implement authentication until requested. Do not send or log booking addresses or phone numbers. See `docs/design/QA.md` for verification and known integration boundaries.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->

@@ -1,4 +1,6 @@
-import { useEffect, useState } from "react";
+"use client";
+
+import { useState, type ReactNode } from "react";
 import { Navbar } from "./components/Navbar";
 import { FaqSection } from "./components/FaqSection";
 import { FooterSection } from "./components/FooterSection";
@@ -14,7 +16,6 @@ import {
 } from "./components/ui/dialog";
 import { RequestChat } from "./components/booking/RequestChat";
 import { NextSteps } from "./components/booking/NextSteps";
-import "./booking.css";
 
 const BOOKING_FAQS = [
   {
@@ -48,55 +49,18 @@ const BOOKING_FAQS = [
       "[CONFIRM] Whether your cleaner brings equipment and supplies, and any items you need to provide.",
   },
 ];
-function PixelBand({ paused }: { paused: boolean }) {
-  return (
-    <div
-      className={`booking-pixels ${paused ? "pixels-paused" : ""}`}
-      aria-hidden="true"
-    >
-      {Array.from({ length: 200 }, (_, i) => {
-        const row = Math.floor(i / 40);
-        const column = i % 40;
-        const random = ((i * 73 + row * 37 + i * i * 19 + 17) % 101) / 101;
-        const visible = random > row * 0.21;
-        return (
-          <span
-            key={i}
-            className={visible && i % 17 === 0 ? "pixel-breathe" : ""}
-            style={{
-              gridColumn: column + 1,
-              gridRow: row + 1,
-              opacity: visible ? 0.18 + random * 0.32 : 0,
-              backgroundColor: ["#b4c8f5", "#d5defc", "#c3d7f5", "#e2eafa"][
-                (i + row) % 4
-              ],
-              animationDelay: `${(i % 7) * -0.8}s`,
-            }}
-          />
-        );
-      })}
-    </div>
-  );
-}
-export default function FindCleanerPage() {
+export default function FindCleanerPage({ pixels }: { pixels: ReactNode }) {
   const [actionModal, setActionModal] = useState<ActionModalMode>(null);
   const [authOpen, setAuthOpen] = useState(false);
   const [paused, setPaused] = useState(false);
-  useEffect(() => {
-    const previous = document.title;
-    document.title = "Find a cleaner — Castiel";
-    return () => {
-      document.title = previous;
-    };
-  }, []);
   const onAction = (mode: ActionModalMode) =>
     mode === "signin" ? setAuthOpen(true) : setActionModal(mode);
   return (
     <div className="booking-page min-h-screen bg-[#f7f8fa] text-[#0f1620]">
       <Navbar onAction={onAction} booking />
       <main id="top">
-        <div className="booking-hero">
-          <PixelBand paused={paused} />
+        <div className={`booking-hero ${paused ? "pixels-paused" : ""}`}>
+          {pixels}
           <div className="booking-title">
             <h1>Find a cleaner</h1>
             <p>

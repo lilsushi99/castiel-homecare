@@ -38,9 +38,9 @@ Optional directory: https://ui.shadcn.com/docs/directory. No optional libraries 
 
 ## Actual environment and setup
 
-- React 19, Vite 8, Tailwind 4, TypeScript; no framework replacement or router dependency needed for one static route.
-- Vercel is explicitly configured to use `npm ci`, because the repository also retains its historical bun.lock. Use package-lock.json as the current npm dependency source.
-- libphonenumber-js validates Nigerian and international numbers. Fontsource packages self-host the existing fonts with display=swap; the same names remain in the original tokens.
+- Current: Next.js 16 App Router, React 19, Tailwind 4 via @tailwindcss/postcss, TypeScript, Node 22+. Part 1 explicitly superseded the original Vite setup. Pages/layouts use server components; interactive sections remain SSR-prerendered client components.
+- Vercel uses the Next.js framework preset and `npm ci`. package-lock.json is authoritative; the stale Bun lock and Vite rewrites/output settings were removed.
+- libphonenumber-js validates Nigerian and international numbers. next/font/local self-hosts the exact previous Fontsource files from app/fonts/ with display=swap; the original font tokens reference the generated variables. Licences are bundled beside the fonts.
 - npm initially failed because the repository's esbuild ^0.25 conflicts with Vite 8's optional peer. Updated esbuild to ^0.28 and created package-lock.json for reproducible npm installation.
 - Of the requested animation packages, motion and lucide-react already existed; only Paper Shaders was missing. shadcn primitives add radix-ui and its styling helpers. The phone validator and self-hosted font packages are the other runtime additions.
 - All five skills installed locally using the listed commands with `-a codex -y` and `DISABLE_TELEMETRY=1`. Sources/versions recorded in skills-lock.json.
@@ -61,3 +61,21 @@ npx tsx scripts/capture-design.ts # Refresh the 1440px/390px screenshots and axe
 PDF extraction used a local ignored Python venv with pypdf. Screenshots and test results are documented in QA.md; generated browser reports stay ignored.
 
 On macOS or Windows, install the regular Playwright browser first with `npx playwright install chromium`. Linux tests use the npm-supplied Chromium and extracted support libraries automatically. `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` can point to an existing Chromium installation.
+
+## Part 1 migration commands
+
+```sh
+npm ci
+npm run dev                    # Next on 0.0.0.0:3000, allows *.e2b.app
+npm run lint                   # Next route type generation + existing TypeScript check
+npm run build                  # production App Router build
+npm run start -- --port 3001    # optional production verification port
+npm test
+TEST_PRODUCTION=1 TEST_BASE_URL=http://localhost:3001 npx playwright test tests/production.spec.ts tests/migration.spec.ts
+CAPTURE_PHASE=after npx tsx scripts/compare-migration.ts
+npx tsx scripts/diff-migration.ts
+```
+
+Webpack is selected explicitly for consistent dev/production compilation with the existing shaders; Turbopack is not required. The `lint` name retains the project’s existing typecheck meaning (not an ESLint audit). Public deployment origin: `NEXT_PUBLIC_SITE_URL`. Never expose `GEMINI_API_KEY`. No browser API key is used.
+
+Official Next documentation reviewed through the GitHub API: [App Router server/client boundaries](https://github.com/vercel/next.js/blob/canary/docs/01-app/01-getting-started/05-server-and-client-components.mdx), [fonts](https://github.com/vercel/next.js/blob/canary/docs/01-app/01-getting-started/13-fonts.mdx), [images](https://github.com/vercel/next.js/blob/canary/docs/01-app/01-getting-started/12-images.mdx), and [allowedDevOrigins](https://github.com/vercel/next.js/blob/canary/docs/01-app/03-api-reference/05-config/01-next-config-js/allowedDevOrigins.mdx).

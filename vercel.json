@@ -1,15 +1,5 @@
 {
-  "rewrites": [
-    {
-      "source": "/find-a-cleaner",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/find-a-cleaner/",
-      "destination": "/index.html"
-    }
-  ],
+  "framework": "nextjs",
   "installCommand": "npm ci",
-  "buildCommand": "npm run build",
-  "outputDirectory": "dist"
+  "buildCommand": "npm run build"
 }

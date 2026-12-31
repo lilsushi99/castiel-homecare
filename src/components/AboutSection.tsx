@@ -1,11 +1,13 @@
-const ABOUT_SOFA = "/src/assets/images/castiel_about_sofa_1798663586355.jpg";
-const ABOUT_PHONE = "/src/assets/images/castiel_about_phone_1798663586425.jpg";
-const ABOUT_LIVING = "/src/assets/images/castiel_about_living_1798663587044.jpg";
+import ABOUT_SOFA from "@/public/images/castiel_about_sofa_1798663586355.jpg";
+import ABOUT_PHONE from "@/public/images/castiel_about_phone_1798663586425.jpg";
+import ABOUT_LIVING from "@/public/images/castiel_about_living_1798663587044.jpg";
+import Image, { type StaticImageData } from "next/image";
 
-function InlinePhoto({ src, alt }: { src: string; alt: string }) {
+function InlinePhoto({ src, alt }: { src: StaticImageData; alt: string }) {
   return (
     <span className="mx-[0.18em] inline-block h-[0.98em] w-[1.48em] overflow-hidden rounded-[9px] bg-white/15 align-[-0.12em] shadow-[0_6px_18px_rgba(12,18,74,0.28)] ring-2 ring-white/25">
-      <img
+      <Image
+        quality={100}
         src={src}
         alt={alt}
         referrerPolicy="no-referrer"

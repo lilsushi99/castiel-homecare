@@ -1,7 +1,9 @@
-import { useEffect, useState } from "react";
-import { CalendarCheck, UserCheck, Sparkles } from "lucide-react";
+"use client";
 
-const HERO_GARDEN_IMAGE = "/src/assets/images/castiel_activity_garden_1798679347650.jpg";
+import HERO_GARDEN_IMAGE from "@/public/images/castiel_activity_garden_1798679347650.jpg";
+import Image from "next/image";
+import { useEffect, useState } from "react";
+import { CalendarCheck, UserCheck, Brush } from "lucide-react";
 
 // Before launch: these notifications must come from real bookings and activities,
 // shown only with customer consent. If there are no consented activities yet, hide this tab.
@@ -75,7 +77,7 @@ const ACTIVITY_META: Record<
     fg: "text-[#15803d]",
   },
   completed: {
-    Icon: Sparkles,
+    Icon: Brush,
     bg: "bg-[#fff4e6]",
     fg: "text-[#b45309]",
   },
@@ -120,7 +122,8 @@ export function RecentBookingsPanel({ active }: { active: boolean }) {
       aria-label="Recent Castiel activities"
     >
       {!imgFailed ? (
-        <img
+        <Image
+          quality={100}
           src={HERO_GARDEN_IMAGE}
           alt="Sunny illustrated vegetable garden with raised wooden beds, tomatoes, a gravel path, and a phone resting on a wooden tray"
           referrerPolicy="no-referrer"

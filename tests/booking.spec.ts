@@ -58,7 +58,7 @@ test("validates inputs, restricts choices and edits an earlier tile without losi
   await start(page);
   await page.getByLabel("Street and area", { exact: true }).fill("hi");
   await page.getByRole("button", { name: "Send answer" }).click();
-  await expect(page.getByRole("alert")).toContainText(
+  await expect(page.locator("#answer-error")).toContainText(
     "Enter your street and area",
   );
   await expect(page.getByLabel("Street and area", { exact: true })).toHaveValue(
@@ -95,14 +95,14 @@ test("validates inputs, restricts choices and edits an earlier tile without losi
   ).toBeDisabled();
   await page.getByLabel("Visit date", { exact: true }).fill("2020-01-01");
   await page.getByRole("button", { name: "Save date and time" }).click();
-  await expect(page.getByRole("alert")).toContainText("future date");
+  await expect(page.locator("#answer-error")).toContainText("future date");
   await page.getByLabel("Visit date", { exact: true }).fill(VISIT_DATE);
   await page.getByRole("radio", { name: /Afternoon/ }).check();
   await page.getByRole("button", { name: "Save date and time" }).click();
   await page.getByRole("button", { name: "WhatsApp", exact: true }).click();
   await page.getByLabel("Phone number", { exact: true }).fill("123");
   await page.getByRole("button", { name: "Send answer" }).click();
-  await expect(page.getByRole("alert")).toContainText("valid Nigerian number");
+  await expect(page.locator("#answer-error")).toContainText("valid Nigerian number");
   await expect(page.getByLabel("Phone number", { exact: true })).toHaveValue(
     "123",
   );

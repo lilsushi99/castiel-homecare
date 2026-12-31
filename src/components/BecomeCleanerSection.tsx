@@ -1,7 +1,7 @@
+import CLEANER_SOLO_IMAGE from "@/public/images/castiel_cleaner_solo_1798675938205.jpg";
+import CLEANER_AGENCY_IMAGE from "@/public/images/castiel_cleaner_agency_1798675938283.jpg";
+import Image from "next/image";
 import { ChevronRight } from "lucide-react";
-
-const CLEANER_SOLO_IMAGE = "/src/assets/images/castiel_cleaner_solo_1798675938205.jpg";
-const CLEANER_AGENCY_IMAGE = "/src/assets/images/castiel_cleaner_agency_1798675938283.jpg";
 
 export function BecomeCleanerSection({
   onApply,
@@ -46,7 +46,8 @@ export function BecomeCleanerSection({
           <div className="grid gap-6 sm:grid-cols-2 lg:col-span-7">
             <article className="flex flex-col">
               <div className="aspect-[3/4] w-full overflow-hidden rounded-[5px] bg-[#eef0f3]">
-                <img
+                <Image
+                  quality={100}
                   src={CLEANER_SOLO_IMAGE}
                   alt="Nigerian cleaner wearing a slate and cobalt apron smiling at the camera"
                   referrerPolicy="no-referrer"
@@ -60,7 +61,8 @@ export function BecomeCleanerSection({
 
             <article className="flex flex-col">
               <div className="aspect-[3/4] w-full overflow-hidden rounded-[5px] bg-[#eef0f3]">
-                <img
+                <Image
+                  quality={100}
                   src={CLEANER_AGENCY_IMAGE}
                   alt="Nigerian cleaner wiping down a bright apartment kitchen countertop"
                   referrerPolicy="no-referrer"

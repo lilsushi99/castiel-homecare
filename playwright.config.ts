@@ -15,7 +15,7 @@ export default defineConfig({
     screenshot: "only-on-failure",
   },
   webServer: {
-    command: "npm run dev -- --host 0.0.0.0",
+    command: "npm run dev",
     url: "http://localhost:3000",
     reuseExistingServer: true,
   },

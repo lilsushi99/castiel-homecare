@@ -191,7 +191,7 @@ export async function requestMatch(
     });
   }
   return {
-    status: import.meta.env.DEV
+    status: process.env.NODE_ENV === "development"
       ? (options.demoOutcome ?? "matched")
       : "pending",
     simulated: true,

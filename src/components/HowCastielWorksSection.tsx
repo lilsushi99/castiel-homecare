@@ -1,24 +1,30 @@
+"use client";
+
+import GRASS_RELAX_IMAGE from "@/public/images/castiel_grass_relax_1798679346530.jpg";
+import PHOTO_CLEANER_SARAH from "@/public/images/cleaner_sarah.jpg";
+import PHOTO_CLEANER_JAMES from "@/public/images/cleaner_james.jpg";
+import PHOTO_CLEANER_MARY from "@/public/images/cleaner_mary.jpg";
+import PHOTO_CLEANER_MATTHEW from "@/public/images/cleaner_matthew.jpg";
+import Image, { type StaticImageData } from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { Check, MousePointer2 } from "lucide-react";
 import { SectionHeader } from "./SectionHeader";
-
-const GRASS_RELAX_IMAGE = "/src/assets/images/castiel_grass_relax_1798679346530.jpg";
 
 const LOOP_MS = 12200;
 
 interface CleanerSample {
   name: string;
   area: string;
-  photo: string;
+  photo: StaticImageData;
 }
 
 // Before launch: replace these sample cleaner photos, names, and locations with
 // real vetted cleaners who have given written consent to appear on Castiel.
 const CLEANER_REEL: CleanerSample[] = [
-  { name: "Sarah", area: "Yaba", photo: "/src/assets/images/cleaner_sarah.jpg" },
-  { name: "James", area: "Lekki", photo: "/src/assets/images/cleaner_james.jpg" },
-  { name: "Mary", area: "Ikeja", photo: "/src/assets/images/cleaner_mary.jpg" },
-  { name: "Matthew", area: "Surulere", photo: "/src/assets/images/cleaner_matthew.jpg" },
+  { name: "Sarah", area: "Yaba", photo: PHOTO_CLEANER_SARAH },
+  { name: "James", area: "Lekki", photo: PHOTO_CLEANER_JAMES },
+  { name: "Mary", area: "Ikeja", photo: PHOTO_CLEANER_MARY },
+  { name: "Matthew", area: "Surulere", photo: PHOTO_CLEANER_MATTHEW },
 ];
 
 const FORM_FIELDS = [
@@ -422,7 +428,8 @@ export function HowCastielWorksSection() {
                             className="flex items-center justify-center"
                             style={{ height: `${photoRowH}px` }}
                           >
-                            <img
+                            <Image
+                              quality={100}
                               src={item.photo}
                               alt={`${item.name}, cleaner in ${item.area}`}
                               referrerPolicy="no-referrer"
@@ -509,7 +516,8 @@ export function HowCastielWorksSection() {
               </div>
 
               <div className="relative h-[320px] w-full overflow-hidden bg-[#dbe7cf]">
-                <img
+                <Image
+                  quality={100}
                   src={GRASS_RELAX_IMAGE}
                   alt="Smiling person relaxing on their back in long green grass dotted with wildflowers"
                   referrerPolicy="no-referrer"

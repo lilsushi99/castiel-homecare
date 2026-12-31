@@ -1,3 +1,5 @@
+"use client";
+
 import {
   Component,
   lazy,
@@ -7,7 +9,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import {
   ArrowRight,
   Check,
@@ -18,6 +20,7 @@ import {
   BellRing,
   CreditCard,
 } from "lucide-react";
+import { useReducedMotion } from "../../hooks/useReducedMotion";
 import { CastielMark } from "../BrandMark";
 
 const MeshGradient = lazy(() =>

@@ -1,0 +1,30 @@
+{
+  "home-1440": {
+    "width": 1440,
+    "height": 6049,
+    "changedPixels": 34,
+    "changedPercent": 0.0004,
+    "threshold": 0.1
+  },
+  "home-390": {
+    "width": 390,
+    "height": 8919,
+    "changedPixels": 46,
+    "changedPercent": 0.0013,
+    "threshold": 0.1
+  },
+  "find-a-cleaner-1440": {
+    "width": 1440,
+    "height": 3655,
+    "changedPixels": 0,
+    "changedPercent": 0,
+    "threshold": 0.1
+  },
+  "find-a-cleaner-390": {
+    "width": 390,
+    "height": 5086,
+    "changedPixels": 181,
+    "changedPercent": 0.0091,
+    "threshold": 0.1
+  }
+}

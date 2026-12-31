@@ -1,3 +1,5 @@
+"use client";
+
 import { useRef, useState } from "react";
 import { Menu } from "lucide-react";
 import { CastielMark } from "./BrandMark";
