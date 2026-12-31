@@ -1,7 +1,9 @@
+"use client";
+
+import HERO_HILLS_IMAGE from "@/public/images/castiel_hero_hills_3d_1798679347142.jpg";
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { Check } from "lucide-react";
-
-const HERO_HILLS_IMAGE = "/src/assets/images/castiel_hero_hills_3d_1798679347142.jpg";
 
 interface StepItem {
   number: number;
@@ -163,11 +165,12 @@ export function HowItWorksPanel({ active }: { active: boolean }) {
   return (
     <div
       className="relative h-full w-full overflow-hidden rounded-2xl bg-[#dbe5f7]"
-      role="tabpanel"
+      role="group"
       aria-label="How Castiel works"
     >
       {!imgFailed ? (
-        <img
+        <Image
+          quality={100}
           src={HERO_HILLS_IMAGE}
           alt="Rolling lush green hills dotted with pink, red, and purple wildflowers beneath a pale blue sky"
           referrerPolicy="no-referrer"

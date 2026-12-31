@@ -1,13 +1,9 @@
+import CLEANER_SOLO_IMAGE from "@/public/images/editorial/cleaning-care.jpg";
+import CLEANER_AGENCY_IMAGE from "@/public/images/editorial/cleaner-work.jpg";
+import Image from "next/image";
 import { ChevronRight } from "lucide-react";
 
-const CLEANER_SOLO_IMAGE = "/src/assets/images/castiel_cleaner_solo_1798675938205.jpg";
-const CLEANER_AGENCY_IMAGE = "/src/assets/images/castiel_cleaner_agency_1798675938283.jpg";
-
-export function BecomeCleanerSection({
-  onApply,
-}: {
-  onApply: () => void;
-}) {
+export function BecomeCleanerSection({ onApply }: { onApply: () => void }) {
   return (
     <section
       id="for-cleaners"
@@ -46,9 +42,10 @@ export function BecomeCleanerSection({
           <div className="grid gap-6 sm:grid-cols-2 lg:col-span-7">
             <article className="flex flex-col">
               <div className="aspect-[3/4] w-full overflow-hidden rounded-[5px] bg-[#eef0f3]">
-                <img
+                <Image
+                  quality={100}
                   src={CLEANER_SOLO_IMAGE}
-                  alt="Nigerian cleaner wearing a slate and cobalt apron smiling at the camera"
+                  alt="A cleaner carefully wiping a table in a home"
                   referrerPolicy="no-referrer"
                   className="h-full w-full object-cover object-top"
                 />
@@ -58,11 +55,12 @@ export function BecomeCleanerSection({
               </p>
             </article>
 
-            <article className="flex flex-col">
+            <article className="hidden flex-col sm:flex">
               <div className="aspect-[3/4] w-full overflow-hidden rounded-[5px] bg-[#eef0f3]">
-                <img
+                <Image
+                  quality={100}
                   src={CLEANER_AGENCY_IMAGE}
-                  alt="Nigerian cleaner wiping down a bright apartment kitchen countertop"
+                  alt="A person carefully sweeping a bright home"
                   referrerPolicy="no-referrer"
                   className="h-full w-full object-cover object-top"
                 />

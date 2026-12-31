@@ -1,3 +1,5 @@
+"use client";
+
 import { useEffect, useState } from "react";
 import { Check, KeyRound, Calendar } from "lucide-react";
 import { SectionHeader } from "./SectionHeader";

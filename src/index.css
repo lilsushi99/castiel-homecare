@@ -16,8 +16,8 @@
   --line: #dfe4ec;
   --star: #d99014;
   --danger: #b42318;
-  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
-  --font-body: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
 }
 
 @layer base {
@@ -251,5 +251,52 @@
   .anim-wipe,
   .anim-wind {
     animation: none !important;
+  }
+}
+
+/* Accessible primitives inherit Castiel's existing palette; no theme reset. */
+@theme inline {
+  --color-background: var(--bg);
+  --color-foreground: var(--text);
+  --color-card: var(--surface);
+  --color-card-foreground: var(--text);
+  --color-popover: var(--surface);
+  --color-popover-foreground: var(--text);
+  --color-primary: var(--brand);
+  --color-primary-foreground: #ffffff;
+  --color-secondary: var(--section-grey);
+  --color-secondary-foreground: var(--text);
+  --color-muted: var(--section-grey);
+  --color-muted-foreground: var(--text-muted);
+  --color-accent: #edf1fc;
+  --color-accent-foreground: var(--text);
+  --color-destructive: var(--danger);
+  --color-border: var(--line);
+  --color-input: var(--line);
+  --color-ring: var(--brand);
+}
+.castiel-navbar {
+  background: rgba(247, 248, 250, .65);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  backdrop-filter: blur(16px) saturate(160%);
+  box-shadow: inset 0 -1px 0 rgba(111, 129, 154, .16);
+  /* A quiet text halo keeps the dark links readable as blue sections pass below. */
+  text-shadow: 0 0 8px rgba(247, 248, 250, .95), 0 0 3px rgba(247, 248, 250, .9);
+}
+.castiel-navbar nav { color: #243044; }
+.castiel-navbar [aria-current="page"] { color: #152b93; }
+.castiel-mobile-menu { width: min(320px, 86vw); padding: 24px; background: var(--surface); color: var(--text); }
+.castiel-mobile-menu nav > * { min-height: 44px; padding: 12px; text-align: left; border-radius: 9px; cursor: pointer; }
+.castiel-mobile-menu nav > *:hover { background: var(--bg); }
+.castiel-mobile-menu [data-slot="sheet-close"] { min-width: 44px; min-height: 44px; display: grid; place-items: center; top: 14px; right: 14px; }
+.skip-link { position: fixed; z-index: 100; top: 8px; left: 16px; transform: translateY(-150%); background: var(--surface); color: var(--brand); padding: 12px 20px; border-radius: 9px; }
+.skip-link:focus { transform: translateY(0); }
+.route-loading { min-height: 100vh; display: grid; place-items: center; color: var(--text-muted); }
+@supports not (backdrop-filter: blur(16px)) { .castiel-navbar { background: rgba(247, 248, 250, .96); } }
+@media (prefers-reduced-motion: reduce) {
+  [data-slot="dialog-content"], [data-slot="dialog-overlay"],
+  [data-slot="sheet-content"], [data-slot="sheet-overlay"] {
+    animation: none !important;
+    transition: none !important;
   }
 }

@@ -1,0 +1,51 @@
+/** Stock portraits and fictional names illustrate the flow, not verified Castiel personnel. */
+export const demoCleaners = [
+  {
+    name: "Mary",
+    area: "Ikeja",
+    photo: "/images/editorial/mary.jpg",
+    customer: "Amaka",
+    home: "2-bedroom flat",
+    date: "Saturday, 9:00 AM",
+  },
+  {
+    name: "James",
+    area: "Yaba",
+    photo: "/images/editorial/james.jpg",
+    customer: "Tunde",
+    home: "3-bedroom duplex",
+    date: "Monday, 12:00 PM",
+  },
+  {
+    name: "Titi",
+    area: "Surulere",
+    photo: "/images/editorial/titi.jpg",
+    customer: "Ada",
+    home: "1-bedroom flat",
+    date: "Tuesday, 8:00 AM",
+  },
+  {
+    name: "Lola",
+    area: "Lekki",
+    photo: "/images/editorial/lola.jpg",
+    customer: "Femi",
+    home: "2-bedroom bungalow",
+    date: "Wednesday, 10:00 AM",
+  },
+  {
+    name: "Dominion",
+    area: "Gbagada",
+    photo: "/images/editorial/dominion.jpg",
+    customer: "Bola",
+    home: "4-bedroom duplex",
+    date: "Friday, 1:00 PM",
+  },
+  {
+    name: "Tammy",
+    area: "Ogudu",
+    photo: "/images/editorial/tammy.jpg",
+    customer: "Kemi",
+    home: "3-bedroom flat",
+    date: "Thursday, 9:00 AM",
+  },
+] as const;

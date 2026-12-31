@@ -1,201 +1,59 @@
-import { useState, KeyboardEvent } from "react";
-import { ChevronRight, ListChecks, Clock, Star, Menu, X } from "lucide-react";
-import { CastielMark, GoogleMark } from "./components/BrandMark";
+"use client";
+
+import ICON_SPRAY from "@/public/images/castiel_icon_spray.png";
+import ICON_SUN from "@/public/images/castiel_icon_sun.png";
+import Image from "next/image";
+import { useRouter } from "next/navigation";
+import { siteSettings } from "./lib/settings";
+import { Navbar } from "./components/Navbar";
+import { useState, type KeyboardEvent, type ReactNode } from "react";
+import { ChevronRight, ListChecks, Clock, Star } from "lucide-react";
+import { GoogleMark } from "./components/BrandMark";
 import { PixelGridBackground } from "./components/PixelGridBackground";
 import { HowItWorksPanel } from "./components/HowItWorksPanel";
 import { RecentBookingsPanel } from "./components/RecentBookingsPanel";
-import { AboutSection } from "./components/AboutSection";
 import { HowCastielWorksSection } from "./components/HowCastielWorksSection";
-import { ServicesSection, type ServiceKey } from "./components/ServicesSection";
+import { ServicesSection } from "./components/ServicesSection";
 import { BecomeCleanerSection } from "./components/BecomeCleanerSection";
 import { FaqSection } from "./components/FaqSection";
 import { FooterSection } from "./components/FooterSection";
 import { GoogleReviewsModal } from "./components/GoogleReviewsModal";
-import { BookingModal } from "./components/BookingModal";
-import { SimpleActionModal, type ActionModalMode } from "./components/SimpleActionModal";
 import { VideoWidget } from "./components/VideoWidget";
-
-const ICON_SPRAY = "/src/assets/images/castiel_icon_spray.png";
-const ICON_SUN = "/src/assets/images/castiel_icon_sun.png";
 
 type ShowcaseTab = "how-it-works" | "recent-activities";
 
-export default function App() {
+export default function App({ about }: { about: ReactNode }) {
+  const router = useRouter();
   const [activeTab, setActiveTab] = useState<ShowcaseTab>("how-it-works");
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [bookingOpen, setBookingOpen] = useState(false);
-  const [selectedService, setSelectedService] = useState<ServiceKey>("standard");
   const [reviewsOpen, setReviewsOpen] = useState(false);
-  const [actionModal, setActionModal] = useState<ActionModalMode>(null);
 
-  const openBooking = (service: ServiceKey = "standard") => {
-    setSelectedService(service);
-    setBookingOpen(true);
+  const openBooking = () => {
+    router.push("/find-a-cleaner");
   };
 
-  const handleTabKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
-    if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
-      e.preventDefault();
-      setActiveTab((prev) =>
-        prev === "how-it-works" ? "recent-activities" : "how-it-works"
-      );
-    }
+  const handleTabKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    if (!["ArrowRight", "ArrowLeft", "Home", "End"].includes(event.key)) return;
+    event.preventDefault();
+    const tabs = [
+      ...event.currentTarget.querySelectorAll<HTMLButtonElement>(
+        '[role="tab"]',
+      ),
+    ];
+    const current = tabs.indexOf(document.activeElement as HTMLButtonElement);
+    const next =
+      event.key === "Home"
+        ? 0
+        : event.key === "End"
+          ? tabs.length - 1
+          : (current + (event.key === "ArrowRight" ? 1 : -1) + tabs.length) %
+            tabs.length;
+    setActiveTab(next === 0 ? "how-it-works" : "recent-activities");
+    tabs[next]?.focus();
   };
 
   return (
-    <div className="min-h-screen overflow-x-hidden bg-[#f7f8fa] text-[#0f1620]">
-      {/* 1. NAVBAR */}
-      <header className="sticky top-0 z-40 bg-[#f7f8fa]/92 backdrop-blur-md">
-        <div className="mx-auto flex max-w-[1180px] items-center justify-between gap-8 px-5 py-3.5 sm:px-8">
-          <a
-            href="#top"
-            className="flex min-h-[44px] shrink-0 items-center gap-2.5 whitespace-nowrap text-[18px] font-semibold tracking-[-0.025em] text-[#0f1620]"
-          >
-            <CastielMark className="h-5 w-5" />
-            <span className="font-display">Castiel</span>
-          </a>
-
-          <nav
-            aria-label="Primary navigation"
-            className="hidden items-center gap-7 text-[14px] font-medium text-[#4a5462] md:flex"
-          >
-            <a
-              href="#services"
-              className="shrink-0 whitespace-nowrap transition-colors hover:text-[#0f1620]"
-            >
-              Find a cleaner
-            </a>
-            <a
-              href="#for-cleaners"
-              className="shrink-0 whitespace-nowrap transition-colors hover:text-[#0f1620]"
-            >
-              For cleaners
-            </a>
-            <a
-              href="#company"
-              className="shrink-0 whitespace-nowrap transition-colors hover:text-[#0f1620]"
-            >
-              Company
-            </a>
-            <button
-              type="button"
-              onClick={() => setActionModal("partner")}
-              className="shrink-0 cursor-pointer whitespace-nowrap transition-colors hover:text-[#0f1620]"
-            >
-              Become a partner
-            </button>
-          </nav>
-
-          <div className="flex items-center gap-2 shrink-0">
-            <button
-              type="button"
-              onClick={() => setActionModal("signin")}
-              className="hidden min-h-[44px] shrink-0 cursor-pointer whitespace-nowrap rounded-[9px] border border-[#dfe4ec] bg-white px-4 py-2 text-[14px] font-medium text-[#0f1620] transition-colors hover:bg-[#eef0f3] md:inline-flex md:items-center"
-            >
-              Sign in
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setMobileMenuOpen(true)}
-              aria-label="Open menu"
-              className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-[9px] border border-[#dfe4ec] bg-white text-[#0f1620] md:hidden"
-            >
-              <Menu className="h-5 w-5" />
-            </button>
-          </div>
-        </div>
-      </header>
-
-      {/* Mobile slide-over Sheet menu */}
-      {mobileMenuOpen && (
-        <div
-          className="fixed inset-0 z-50 flex justify-end bg-[#0f1620]/40 backdrop-blur-[2px] md:hidden"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Mobile navigation"
-          onClick={() => setMobileMenuOpen(false)}
-        >
-          <div
-            className="flex h-full w-[min(320px,86vw)] flex-col justify-between bg-white p-6 shadow-2xl"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div>
-              <div className="flex items-center justify-between">
-                <span className="flex items-center gap-2 font-display text-[18px] font-semibold text-[#0f1620]">
-                  <CastielMark className="h-5 w-5" />
-                  Castiel
-                </span>
-                <button
-                  type="button"
-                  onClick={() => setMobileMenuOpen(false)}
-                  aria-label="Close menu"
-                  className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-lg border border-[#e3e7ee] text-[#0f1620]"
-                >
-                  <X className="h-5 w-5" />
-                </button>
-              </div>
-
-              <nav className="mt-8 flex flex-col space-y-2 text-[16px] font-medium text-[#0f1620]">
-                <a
-                  href="#services"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="min-h-[44px] rounded-lg px-3 py-2.5 hover:bg-[#f7f8fa]"
-                >
-                  Find a cleaner
-                </a>
-                <a
-                  href="#for-cleaners"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="min-h-[44px] rounded-lg px-3 py-2.5 hover:bg-[#f7f8fa]"
-                >
-                  For cleaners
-                </a>
-                <a
-                  href="#company"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="min-h-[44px] rounded-lg px-3 py-2.5 hover:bg-[#f7f8fa]"
-                >
-                  Company
-                </a>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setMobileMenuOpen(false);
-                    setActionModal("partner");
-                  }}
-                  className="min-h-[44px] cursor-pointer rounded-lg px-3 py-2.5 text-left hover:bg-[#f7f8fa]"
-                >
-                  Become a partner
-                </button>
-              </nav>
-            </div>
-
-            <div className="space-y-3">
-              <button
-                type="button"
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  setActionModal("signin");
-                }}
-                className="min-h-[46px] w-full cursor-pointer rounded-[9px] border border-[#dfe4ec] bg-white px-4 py-2.5 text-[14.5px] font-medium text-[#0f1620]"
-              >
-                Sign in
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  openBooking("standard");
-                }}
-                className="castiel-btn min-h-[46px] w-full cursor-pointer px-4 py-2.5 text-[14.5px] font-medium"
-              >
-                Request a cleaner
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
+    <div className="min-h-screen overflow-x-clip bg-[#f7f8fa] text-[#0f1620]">
+      <Navbar />
 
       <main id="top">
         {/* 2. HERO SECTION */}
@@ -213,9 +71,15 @@ export default function App() {
                   className="group mb-4 inline-flex min-h-[36px] cursor-pointer flex-wrap items-center gap-x-2 gap-y-1 text-left text-[13.5px] text-[#4a5462] transition-colors hover:text-[#0f1620]"
                   aria-label="4,000+ reviews on Google"
                 >
-                  <span className="inline-flex items-center gap-0.5" aria-hidden="true">
+                  <span
+                    className="inline-flex items-center gap-0.5"
+                    aria-hidden="true"
+                  >
                     {[1, 2, 3, 4, 5].map((i) => (
-                      <Star key={i} className="h-3.5 w-3.5 fill-[#d99014] text-[#d99014]" />
+                      <Star
+                        key={i}
+                        className="h-3.5 w-3.5 fill-[#d99014] text-[#d99014]"
+                      />
                     ))}
                   </span>
                   <span className="tabular-nums font-medium text-[#0f1620]">
@@ -229,23 +93,29 @@ export default function App() {
 
                 <h1 className="font-display max-w-[16.5ch] text-left text-balance text-[clamp(2.35rem,4.7vw,3.9rem)] font-semibold leading-[1.08] tracking-[-0.035em] text-[#0f1620]">
                   Let us handle{" "}
-                  <img
-                    src={ICON_SPRAY}
-                    alt=""
-                    aria-hidden="true"
-                    className="mx-[0.06em] inline-block h-[0.86em] w-auto align-[-0.08em] select-none drop-shadow-[0_2px_4px_rgba(15,22,32,0.14)]"
-                  />{" "}
+                  {siteSettings.showHeroIcons && (
+                    <Image
+                      quality={100}
+                      src={ICON_SPRAY}
+                      alt=""
+                      aria-hidden="true"
+                      className="mx-[0.06em] inline-block h-[0.86em] w-auto align-[-0.08em] select-none drop-shadow-[0_2px_4px_rgba(15,22,32,0.14)]"
+                    />
+                  )}{" "}
                   the{" "}
                   <span className="inline-block rounded-[10px] bg-[#5258f2] px-[0.22em] py-[0.02em] leading-[1.06] text-white">
                     cleaning
                   </span>{" "}
                   while you take{" "}
-                  <img
-                    src={ICON_SUN}
-                    alt=""
-                    aria-hidden="true"
-                    className="mx-[0.05em] inline-block h-[0.84em] w-auto align-[-0.09em] select-none drop-shadow-[0_2px_4px_rgba(217,144,20,0.22)]"
-                  />{" "}
+                  {siteSettings.showHeroIcons && (
+                    <Image
+                      quality={100}
+                      src={ICON_SUN}
+                      alt=""
+                      aria-hidden="true"
+                      className="mx-[0.05em] inline-block h-[0.84em] w-auto align-[-0.09em] select-none drop-shadow-[0_2px_4px_rgba(217,144,20,0.22)]"
+                    />
+                  )}{" "}
                   the{" "}
                   <span className="relative inline-block whitespace-nowrap">
                     day off
@@ -283,7 +153,7 @@ export default function App() {
 
                 <button
                   type="button"
-                  onClick={() => openBooking("standard")}
+                  onClick={() => openBooking()}
                   className="castiel-btn mt-6 inline-flex min-h-[48px] cursor-pointer items-center gap-2 px-6 py-3 text-[15px] font-medium whitespace-nowrap"
                 >
                   Request a cleaner
@@ -303,6 +173,8 @@ export default function App() {
                 <button
                   type="button"
                   role="tab"
+                  id="showcase-how"
+                  tabIndex={activeTab === "how-it-works" ? 0 : -1}
                   aria-selected={activeTab === "how-it-works"}
                   aria-controls="hero-showcase"
                   onClick={() => setActiveTab("how-it-works")}
@@ -319,6 +191,8 @@ export default function App() {
                 <button
                   type="button"
                   role="tab"
+                  id="showcase-activities"
+                  tabIndex={activeTab === "recent-activities" ? 0 : -1}
                   aria-selected={activeTab === "recent-activities"}
                   aria-controls="hero-showcase"
                   onClick={() => setActiveTab("recent-activities")}
@@ -337,6 +211,12 @@ export default function App() {
             {/* Rounded ~500px image stage */}
             <div
               id="hero-showcase"
+              role="tabpanel"
+              aria-labelledby={
+                activeTab === "how-it-works"
+                  ? "showcase-how"
+                  : "showcase-activities"
+              }
               className="relative mt-5 h-[460px] w-full overflow-hidden rounded-[22px] border border-[#dfe4ec] bg-[#e6eaf0] shadow-[0_24px_60px_-28px_rgba(15,22,32,0.2)] sm:h-[500px]"
             >
               <div
@@ -358,14 +238,16 @@ export default function App() {
                 }`}
                 aria-hidden={activeTab !== "recent-activities"}
               >
-                <RecentBookingsPanel active={activeTab === "recent-activities"} />
+                <RecentBookingsPanel
+                  active={activeTab === "recent-activities"}
+                />
               </div>
             </div>
           </div>
         </section>
 
         {/* 3. ABOUT */}
-        <AboutSection />
+        {about}
 
         {/* 4. HOW CASTIEL WORKS (12s single-timeline connected 3-box story) */}
         <HowCastielWorksSection />
@@ -374,28 +256,22 @@ export default function App() {
         <ServicesSection />
 
         {/* 6. BECOME A CLEANER (Plain white Bachs-style split layout) */}
-        <BecomeCleanerSection onApply={() => setActionModal("cleaner")} />
+        <BecomeCleanerSection
+          onApply={() => router.push("/for-cleaners#apply")}
+        />
 
         {/* 7. FAQ */}
         <div className="bg-[#f7f8fa] pt-10">
-          <FaqSection onContact={() => setActionModal("contact")} />
+          <FaqSection />
         </div>
       </main>
 
-      {/* 8. FOOTER (Opnest layout + sky + green hills + 4 animated doodle characters) */}
-      <FooterSection
-        onRequestCleaner={() => openBooking("standard")}
-        onBecomeCleaner={() => setActionModal("cleaner")}
-        onContact={() => setActionModal("contact")}
-      />
+      <FooterSection />
 
-      <GoogleReviewsModal open={reviewsOpen} onClose={() => setReviewsOpen(false)} />
-      <BookingModal
-        open={bookingOpen}
-        initialService={selectedService}
-        onClose={() => setBookingOpen(false)}
+      <GoogleReviewsModal
+        open={reviewsOpen}
+        onClose={() => setReviewsOpen(false)}
       />
-      <SimpleActionModal mode={actionModal} onClose={() => setActionModal(null)} />
       <VideoWidget />
     </div>
   );

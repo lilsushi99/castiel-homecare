@@ -1,3 +1,5 @@
+"use client";
+
 import { useEffect } from "react";
 import { X, Star, ExternalLink } from "lucide-react";
 import { GoogleMark } from "./BrandMark";

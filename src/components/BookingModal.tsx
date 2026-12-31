@@ -1,3 +1,5 @@
+"use client";
+
 import { FormEvent, useEffect, useState } from "react";
 import { X, Check, ChevronRight } from "lucide-react";
 import type { ServiceKey } from "./ServicesSection";

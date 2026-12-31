@@ -1,0 +1,106 @@
+{
+  "home-1440": {
+    "viewport": 1440,
+    "document": 1440,
+    "height": 6091,
+    "errors": [],
+    "violations": []
+  },
+  "home-390": {
+    "viewport": 390,
+    "document": 390,
+    "height": 8547,
+    "errors": [],
+    "violations": []
+  },
+  "find-a-cleaner-1440": {
+    "viewport": 1440,
+    "document": 1440,
+    "height": 3793,
+    "errors": [],
+    "violations": []
+  },
+  "post-chat-1440": {
+    "violations": []
+  },
+  "find-a-cleaner-390": {
+    "viewport": 390,
+    "document": 390,
+    "height": 5465,
+    "errors": [],
+    "violations": []
+  },
+  "post-chat-390": {
+    "violations": []
+  },
+  "for-cleaners-1440": {
+    "viewport": 1440,
+    "document": 1440,
+    "height": 3764,
+    "errors": [],
+    "violations": []
+  },
+  "for-cleaners-390": {
+    "viewport": 390,
+    "document": 390,
+    "height": 5646,
+    "errors": [],
+    "violations": []
+  },
+  "company-1440": {
+    "viewport": 1440,
+    "document": 1440,
+    "height": 2296,
+    "errors": [],
+    "violations": []
+  },
+  "company-390": {
+    "viewport": 390,
+    "document": 390,
+    "height": 2580,
+    "errors": [],
+    "violations": []
+  },
+  "contact-1440": {
+    "viewport": 1440,
+    "document": 1440,
+    "height": 1768,
+    "errors": [],
+    "violations": []
+  },
+  "contact-390": {
+    "viewport": 390,
+    "document": 390,
+    "height": 2343,
+    "errors": [],
+    "violations": []
+  },
+  "privacy-1440": {
+    "viewport": 1440,
+    "document": 1440,
+    "height": 1651,
+    "errors": [],
+    "violations": []
+  },
+  "privacy-390": {
+    "viewport": 390,
+    "document": 390,
+    "height": 1759,
+    "errors": [],
+    "violations": []
+  },
+  "terms-1440": {
+    "viewport": 1440,
+    "document": 1440,
+    "height": 1622,
+    "errors": [],
+    "violations": []
+  },
+  "terms-390": {
+    "viewport": 390,
+    "document": 390,
+    "height": 1621,
+    "errors": [],
+    "violations": []
+  }
+}
