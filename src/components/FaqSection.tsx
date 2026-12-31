@@ -41,7 +41,13 @@ const FAQ_ITEMS: FaqItem[] = [
   },
 ];
 
-export function FaqSection({ onContact, items = FAQ_ITEMS }: { onContact: () => void; items?: FaqItem[] }) {
+export function FaqSection({
+  onContact,
+  items = FAQ_ITEMS,
+}: {
+  onContact?: () => void;
+  items?: FaqItem[];
+}) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
@@ -67,13 +73,12 @@ export function FaqSection({ onContact, items = FAQ_ITEMS }: { onContact: () => 
             <p className="mt-1 text-[13.5px] leading-relaxed text-[#4a5462]">
               Reach our team and we will help you sort out the details.
             </p>
-            <button
-              type="button"
-              onClick={onContact}
+            <a
+              href="/company/contact"
               className="castiel-btn mt-4 inline-flex min-h-[44px] cursor-pointer items-center px-5 py-2.5 text-[14px] font-medium whitespace-nowrap"
             >
               Contact us
-            </button>
+            </a>
           </div>
         </div>
 

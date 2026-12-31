@@ -1,27 +1,23 @@
-export function CastielMark({ className = "h-5 w-5" }: { className?: string }) {
+import Image from "next/image";
+import logo from "@/public/brand/castiel-logo.png";
+
+export function CastielMark({ className = "h-6 w-6" }: { className?: string }) {
   return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
+    <Image
+      src={logo}
+      alt=""
       aria-hidden="true"
+      width={40}
+      height={40}
       className={className}
-    >
-      <rect width="24" height="24" rx="6" fill="#0f1620" />
-      <rect x="5.5" y="5.5" width="5" height="5" rx="1.2" fill="#ffffff" />
-      <rect x="13.5" y="5.5" width="5" height="5" rx="1.2" fill="#ffffff" fillOpacity="0.45" />
-      <rect x="5.5" y="13.5" width="5" height="5" rx="1.2" fill="#ffffff" fillOpacity="0.45" />
-      <rect x="13.5" y="13.5" width="5" height="5" rx="1.2" fill="#2c46d1" />
-    </svg>
+      sizes="40px"
+    />
   );
 }
 
 export function GoogleMark({ className = "h-4 w-4" }: { className?: string }) {
   return (
-    <svg
-      viewBox="0 0 24 24"
-      aria-hidden="true"
-      className={className}
-    >
+    <svg viewBox="0 0 24 24" aria-hidden="true" className={className}>
       <path
         fill="#4285F4"
         d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82Z"

@@ -1,0 +1,56 @@
+[
+  {
+    "name": "Body",
+    "foreground": "#0f1620",
+    "background": "#f7f8fa",
+    "ratio": 17.1
+  },
+  {
+    "name": "Supporting copy",
+    "foreground": "#4a5462",
+    "background": "#f7f8fa",
+    "ratio": 7.22
+  },
+  {
+    "name": "Primary button",
+    "foreground": "#ffffff",
+    "background": "#2c46d1",
+    "ratio": 7.23
+  },
+  {
+    "name": "Black button",
+    "foreground": "#ffffff",
+    "background": "#111419",
+    "ratio": 18.45
+  },
+  {
+    "name": "About main copy",
+    "foreground": "#ffffff",
+    "background": "#5258f2",
+    "ratio": 5.2
+  },
+  {
+    "name": "About supporting large copy",
+    "foreground": "#e1e2ff",
+    "background": "#5258f2",
+    "ratio": 4.09
+  },
+  {
+    "name": "Empty cleaner labels",
+    "foreground": "#696371",
+    "background": "#ffffff",
+    "ratio": 5.79
+  },
+  {
+    "name": "Input boundary",
+    "foreground": "#8091aa",
+    "background": "#ffffff",
+    "ratio": 3.21
+  },
+  {
+    "name": "Hiring tag",
+    "foreground": "#264128",
+    "background": "#e2edda",
+    "ratio": 9.29
+  }
+]

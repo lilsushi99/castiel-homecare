@@ -1,3 +1,20 @@
+# Current status: Parts 2–5
+
+See [PARTS-2-5.md](PARTS-2-5.md) for the current verification, 1440px/390px screenshots of every changed page, and limitations. Earlier migration and booking results below are historical.
+
+## Current Parts 2–5 verification
+
+- `npm run lint`: PASS (Next route types + TypeScript; existing script semantics, not ESLint).
+- `npm run build`: PASS; all seven pages plus metadata routes and 404 prerendered.
+- Final `TEST_PRODUCTION=1 npm test`: **24 passed**, none skipped. Covers production sample suppression, both chat stages, 18-second matching, mock session/profile gating, unknown prices/staffing, cancellation, storage, portal/focus/scroll lock, mobile, keyboard, animation/reduced motion, SSR and application privacy.
+- Final production screenshots: **48 PNGs**, including full-page and top views of all seven changed pages at 1440px/390px, activity/foreground art, both chat stages, all matching phases and account/cleaner dialogs. The two `activities-demo` images are explicitly from development, not production.
+- `docs/design/parts-2-5/checks.json`: no runtime/hydration errors, no document overflow and no axe WCAG A/AA/2.1 AA violations in any page/width capture or post-confirmation chat audit. Expected absent intro/expectations media 404s are explicitly excluded from console-error assertions; their visible placeholders and source limitations are documented, not hidden.
+- Services remains unchanged: Git blob `142c6edd68782d99f4cd23d38bd577dcd2f8a8e4`.
+- Preview host returns HTTP 200; Next production server binds to 0.0.0.0:3000 and the development config permits *.e2b.app.
+- No backend or deployment connected. The missing video, resized stock photos, unconfirmed contact/Calendly/pricing/team rules/legal text and genuine service integrations remain explicit limitations in the current report.
+
+---
+
 # Current status: Part 1 migration
 
 The application now uses Next.js App Router. See [MIGRATION-PART-1.md](MIGRATION-PART-1.md) for the current implementation, commands, 19 passing development tests, 7 passing production checks, and before/after screenshots. The original booking verification below is historical; its design ratios and integration limits remain applicable, but its Vite routing and preview commands are superseded.

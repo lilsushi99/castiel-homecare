@@ -3,6 +3,8 @@
 import ICON_SPRAY from "@/public/images/castiel_icon_spray.png";
 import ICON_SUN from "@/public/images/castiel_icon_sun.png";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
+import { siteSettings } from "./lib/settings";
 import { Navbar } from "./components/Navbar";
 import { useState, type KeyboardEvent, type ReactNode } from "react";
 import { ChevronRight, ListChecks, Clock, Star } from "lucide-react";
@@ -11,41 +13,47 @@ import { PixelGridBackground } from "./components/PixelGridBackground";
 import { HowItWorksPanel } from "./components/HowItWorksPanel";
 import { RecentBookingsPanel } from "./components/RecentBookingsPanel";
 import { HowCastielWorksSection } from "./components/HowCastielWorksSection";
-import { ServicesSection, type ServiceKey } from "./components/ServicesSection";
+import { ServicesSection } from "./components/ServicesSection";
 import { BecomeCleanerSection } from "./components/BecomeCleanerSection";
 import { FaqSection } from "./components/FaqSection";
 import { FooterSection } from "./components/FooterSection";
 import { GoogleReviewsModal } from "./components/GoogleReviewsModal";
-import { BookingModal } from "./components/BookingModal";
-import { SimpleActionModal, type ActionModalMode } from "./components/SimpleActionModal";
 import { VideoWidget } from "./components/VideoWidget";
 
 type ShowcaseTab = "how-it-works" | "recent-activities";
 
 export default function App({ about }: { about: ReactNode }) {
+  const router = useRouter();
   const [activeTab, setActiveTab] = useState<ShowcaseTab>("how-it-works");
-  const [bookingOpen, setBookingOpen] = useState(false);
-  const [selectedService, setSelectedService] = useState<ServiceKey>("standard");
   const [reviewsOpen, setReviewsOpen] = useState(false);
-  const [actionModal, setActionModal] = useState<ActionModalMode>(null);
 
-  const openBooking = (service: ServiceKey = "standard") => {
-    setSelectedService(service);
-    setBookingOpen(true);
+  const openBooking = () => {
+    router.push("/find-a-cleaner");
   };
 
-  const handleTabKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
-    if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
-      e.preventDefault();
-      setActiveTab((prev) =>
-        prev === "how-it-works" ? "recent-activities" : "how-it-works"
-      );
-    }
+  const handleTabKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    if (!["ArrowRight", "ArrowLeft", "Home", "End"].includes(event.key)) return;
+    event.preventDefault();
+    const tabs = [
+      ...event.currentTarget.querySelectorAll<HTMLButtonElement>(
+        '[role="tab"]',
+      ),
+    ];
+    const current = tabs.indexOf(document.activeElement as HTMLButtonElement);
+    const next =
+      event.key === "Home"
+        ? 0
+        : event.key === "End"
+          ? tabs.length - 1
+          : (current + (event.key === "ArrowRight" ? 1 : -1) + tabs.length) %
+            tabs.length;
+    setActiveTab(next === 0 ? "how-it-works" : "recent-activities");
+    tabs[next]?.focus();
   };
 
   return (
     <div className="min-h-screen overflow-x-clip bg-[#f7f8fa] text-[#0f1620]">
-      <Navbar onAction={setActionModal} />
+      <Navbar />
 
       <main id="top">
         {/* 2. HERO SECTION */}
@@ -63,9 +71,15 @@ export default function App({ about }: { about: ReactNode }) {
                   className="group mb-4 inline-flex min-h-[36px] cursor-pointer flex-wrap items-center gap-x-2 gap-y-1 text-left text-[13.5px] text-[#4a5462] transition-colors hover:text-[#0f1620]"
                   aria-label="4,000+ reviews on Google"
                 >
-                  <span className="inline-flex items-center gap-0.5" aria-hidden="true">
+                  <span
+                    className="inline-flex items-center gap-0.5"
+                    aria-hidden="true"
+                  >
                     {[1, 2, 3, 4, 5].map((i) => (
-                      <Star key={i} className="h-3.5 w-3.5 fill-[#d99014] text-[#d99014]" />
+                      <Star
+                        key={i}
+                        className="h-3.5 w-3.5 fill-[#d99014] text-[#d99014]"
+                      />
                     ))}
                   </span>
                   <span className="tabular-nums font-medium text-[#0f1620]">
@@ -79,25 +93,29 @@ export default function App({ about }: { about: ReactNode }) {
 
                 <h1 className="font-display max-w-[16.5ch] text-left text-balance text-[clamp(2.35rem,4.7vw,3.9rem)] font-semibold leading-[1.08] tracking-[-0.035em] text-[#0f1620]">
                   Let us handle{" "}
-                  <Image
-                    quality={100}
-                    src={ICON_SPRAY}
-                    alt=""
-                    aria-hidden="true"
-                    className="mx-[0.06em] inline-block h-[0.86em] w-auto align-[-0.08em] select-none drop-shadow-[0_2px_4px_rgba(15,22,32,0.14)]"
-                  />{" "}
+                  {siteSettings.showHeroIcons && (
+                    <Image
+                      quality={100}
+                      src={ICON_SPRAY}
+                      alt=""
+                      aria-hidden="true"
+                      className="mx-[0.06em] inline-block h-[0.86em] w-auto align-[-0.08em] select-none drop-shadow-[0_2px_4px_rgba(15,22,32,0.14)]"
+                    />
+                  )}{" "}
                   the{" "}
                   <span className="inline-block rounded-[10px] bg-[#5258f2] px-[0.22em] py-[0.02em] leading-[1.06] text-white">
                     cleaning
                   </span>{" "}
                   while you take{" "}
-                  <Image
-                    quality={100}
-                    src={ICON_SUN}
-                    alt=""
-                    aria-hidden="true"
-                    className="mx-[0.05em] inline-block h-[0.84em] w-auto align-[-0.09em] select-none drop-shadow-[0_2px_4px_rgba(217,144,20,0.22)]"
-                  />{" "}
+                  {siteSettings.showHeroIcons && (
+                    <Image
+                      quality={100}
+                      src={ICON_SUN}
+                      alt=""
+                      aria-hidden="true"
+                      className="mx-[0.05em] inline-block h-[0.84em] w-auto align-[-0.09em] select-none drop-shadow-[0_2px_4px_rgba(217,144,20,0.22)]"
+                    />
+                  )}{" "}
                   the{" "}
                   <span className="relative inline-block whitespace-nowrap">
                     day off
@@ -135,7 +153,7 @@ export default function App({ about }: { about: ReactNode }) {
 
                 <button
                   type="button"
-                  onClick={() => openBooking("standard")}
+                  onClick={() => openBooking()}
                   className="castiel-btn mt-6 inline-flex min-h-[48px] cursor-pointer items-center gap-2 px-6 py-3 text-[15px] font-medium whitespace-nowrap"
                 >
                   Request a cleaner
@@ -155,6 +173,8 @@ export default function App({ about }: { about: ReactNode }) {
                 <button
                   type="button"
                   role="tab"
+                  id="showcase-how"
+                  tabIndex={activeTab === "how-it-works" ? 0 : -1}
                   aria-selected={activeTab === "how-it-works"}
                   aria-controls="hero-showcase"
                   onClick={() => setActiveTab("how-it-works")}
@@ -171,6 +191,8 @@ export default function App({ about }: { about: ReactNode }) {
                 <button
                   type="button"
                   role="tab"
+                  id="showcase-activities"
+                  tabIndex={activeTab === "recent-activities" ? 0 : -1}
                   aria-selected={activeTab === "recent-activities"}
                   aria-controls="hero-showcase"
                   onClick={() => setActiveTab("recent-activities")}
@@ -189,6 +211,12 @@ export default function App({ about }: { about: ReactNode }) {
             {/* Rounded ~500px image stage */}
             <div
               id="hero-showcase"
+              role="tabpanel"
+              aria-labelledby={
+                activeTab === "how-it-works"
+                  ? "showcase-how"
+                  : "showcase-activities"
+              }
               className="relative mt-5 h-[460px] w-full overflow-hidden rounded-[22px] border border-[#dfe4ec] bg-[#e6eaf0] shadow-[0_24px_60px_-28px_rgba(15,22,32,0.2)] sm:h-[500px]"
             >
               <div
@@ -210,7 +238,9 @@ export default function App({ about }: { about: ReactNode }) {
                 }`}
                 aria-hidden={activeTab !== "recent-activities"}
               >
-                <RecentBookingsPanel active={activeTab === "recent-activities"} />
+                <RecentBookingsPanel
+                  active={activeTab === "recent-activities"}
+                />
               </div>
             </div>
           </div>
@@ -226,28 +256,22 @@ export default function App({ about }: { about: ReactNode }) {
         <ServicesSection />
 
         {/* 6. BECOME A CLEANER (Plain white Bachs-style split layout) */}
-        <BecomeCleanerSection onApply={() => setActionModal("cleaner")} />
+        <BecomeCleanerSection
+          onApply={() => router.push("/for-cleaners#apply")}
+        />
 
         {/* 7. FAQ */}
         <div className="bg-[#f7f8fa] pt-10">
-          <FaqSection onContact={() => setActionModal("contact")} />
+          <FaqSection />
         </div>
       </main>
 
-      {/* 8. FOOTER (Opnest layout + sky + green hills + 4 animated doodle characters) */}
-      <FooterSection
-        onRequestCleaner={() => openBooking("standard")}
-        onBecomeCleaner={() => setActionModal("cleaner")}
-        onContact={() => setActionModal("contact")}
-      />
+      <FooterSection />
 
-      <GoogleReviewsModal open={reviewsOpen} onClose={() => setReviewsOpen(false)} />
-      <BookingModal
-        open={bookingOpen}
-        initialService={selectedService}
-        onClose={() => setBookingOpen(false)}
+      <GoogleReviewsModal
+        open={reviewsOpen}
+        onClose={() => setReviewsOpen(false)}
       />
-      <SimpleActionModal mode={actionModal} onClose={() => setActionModal(null)} />
       <VideoWidget />
     </div>
   );

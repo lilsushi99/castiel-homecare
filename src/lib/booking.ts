@@ -1,3 +1,4 @@
+import { bookingConfig } from "./booking-config";
 import { isValidPhoneNumber } from "libphonenumber-js/min";
 
 export const SERVICES = [
@@ -33,7 +34,7 @@ export const QUESTIONS: Record<AnswerKey, string> = {
   frequency: "How often?",
   date: "When should we come?",
   channel: "How should we reach you?",
-  phone: "What is your number?",
+  phone: "What is your phone number?",
 };
 export const CHOICES: Partial<Record<AnswerKey, readonly string[]>> = {
   home: HOME_TYPES,
@@ -42,17 +43,27 @@ export const CHOICES: Partial<Record<AnswerKey, readonly string[]>> = {
   frequency: FREQUENCIES,
   channel: CHANNELS,
 };
-export function stepsFor(answers: Answers): AnswerKey[] {
-  return [
-    "address",
-    "home",
-    "bedrooms",
-    "service",
+export const PREMATCH_STEPS: AnswerKey[] = [
+  "address",
+  "home",
+  "bedrooms",
+  "service",
+  "phone",
+];
+export function stepsFor(
+  answers: Answers,
+  stage: "pre" | "post" | "all" = "pre",
+): AnswerKey[] {
+  const after: AnswerKey[] = [
     ...(answers.service === SERVICES[0] ? ["frequency" as const] : []),
     "date",
     "channel",
-    "phone",
-  ] as AnswerKey[];
+  ];
+  return stage === "all"
+    ? [...PREMATCH_STEPS, ...after]
+    : stage === "post"
+      ? after
+      : PREMATCH_STEPS;
 }
 export function todayISO() {
   const date = new Date();
@@ -91,8 +102,11 @@ export function validateAnswer(
     ? null
     : "Choose one of the available replies.";
 }
-export function firstMissing(answers: Answers) {
-  return stepsFor(answers).find(
+export function firstMissing(
+  answers: Answers,
+  stage: "pre" | "post" | "all" = "pre",
+) {
+  return stepsFor(answers, stage).find(
     (key) => !answers[key] || validateAnswer(key, answers[key]!, answers.time),
   );
 }
@@ -120,7 +134,7 @@ export function readDraft(): Answers {
     }
     const clean: Answers = {};
     if (TIMES.includes(saved.answers.time)) clean.time = saved.answers.time;
-    for (const key of stepsFor(saved.answers)) {
+    for (const key of stepsFor(saved.answers, "all")) {
       const value = saved.answers[key];
       if (
         typeof value === "string" &&
@@ -156,20 +170,16 @@ export const MATCH_STAGES: MatchStage[] = [
   "Looking for a cleaner",
   "Pairing",
 ];
-export type MatchResult =
-  | { status: "matched"; simulated: true }
-  | { status: "pending"; simulated: true };
+export type MatchResult = { status: "preview"; simulated: true };
 
-/** Integration boundary: replace with an authenticated assignment API.
- * A production response must only say matched when it includes a real assignment.
- * No personal information is transmitted by this simulation. Production always returns pending.
+/** Explicit simulation in every environment. Replace with a real assignment API
+ * only after backend and consent review. No request is transmitted here.
  */
 export async function requestMatch(
   answers: Answers,
   options: {
     signal: AbortSignal;
     onStage: (stage: MatchStage) => void;
-    demoOutcome?: "matched" | "pending";
   },
 ): Promise<MatchResult> {
   if (firstMissing(answers))
@@ -186,14 +196,9 @@ export async function requestMatch(
       const timer = setTimeout(() => {
         options.signal.removeEventListener("abort", abort);
         resolve();
-      }, 1100);
+      }, bookingConfig.stageMilliseconds);
       options.signal.addEventListener("abort", abort, { once: true });
     });
   }
-  return {
-    status: process.env.NODE_ENV === "development"
-      ? (options.demoOutcome ?? "matched")
-      : "pending",
-    simulated: true,
-  };
+  return { status: "preview", simulated: true };
 }

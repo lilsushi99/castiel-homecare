@@ -4,16 +4,6 @@ import { useState, type ReactNode } from "react";
 import { Navbar } from "./components/Navbar";
 import { FaqSection } from "./components/FaqSection";
 import { FooterSection } from "./components/FooterSection";
-import {
-  SimpleActionModal,
-  type ActionModalMode,
-} from "./components/SimpleActionModal";
-import {
-  Dialog,
-  DialogContent,
-  DialogTitle,
-  DialogDescription,
-} from "./components/ui/dialog";
 import { RequestChat } from "./components/booking/RequestChat";
 import { NextSteps } from "./components/booking/NextSteps";
 
@@ -50,14 +40,10 @@ const BOOKING_FAQS = [
   },
 ];
 export default function FindCleanerPage({ pixels }: { pixels: ReactNode }) {
-  const [actionModal, setActionModal] = useState<ActionModalMode>(null);
-  const [authOpen, setAuthOpen] = useState(false);
   const [paused, setPaused] = useState(false);
-  const onAction = (mode: ActionModalMode) =>
-    mode === "signin" ? setAuthOpen(true) : setActionModal(mode);
   return (
     <div className="booking-page min-h-screen bg-[#f7f8fa] text-[#0f1620]">
-      <Navbar onAction={onAction} booking />
+      <Navbar />
       <main id="top">
         <div className={`booking-hero ${paused ? "pixels-paused" : ""}`}>
           {pixels}
@@ -77,44 +63,11 @@ export default function FindCleanerPage({ pixels }: { pixels: ReactNode }) {
           <NextSteps paused={paused} />
         </div>
         <FaqSection
-          onContact={() => setActionModal("contact")}
+          onContact={() => window.location.assign("/company/contact")}
           items={BOOKING_FAQS}
         />
       </main>
-      <FooterSection
-        homeLinkPrefix="/"
-        onRequestCleaner={() => {
-          document
-            .getElementById("request")
-            ?.scrollIntoView({ behavior: "instant", block: "start" });
-          document
-            .querySelector<HTMLElement>(
-              ".chat-input-area input, .chat-input-area button, .matching-card",
-            )
-            ?.focus({ preventScroll: true });
-        }}
-        onBecomeCleaner={() => setActionModal("cleaner")}
-        onContact={() => setActionModal("contact")}
-      />
-      <SimpleActionModal
-        mode={actionModal}
-        onClose={() => setActionModal(null)}
-      />
-      <Dialog open={authOpen} onOpenChange={setAuthOpen}>
-        <DialogContent className="booking-dialog">
-          <DialogTitle>Sign in is coming soon</DialogTitle>
-          <DialogDescription>
-            Account access is not available in this preview. You can complete
-            your request now; it will stay saved on this browser.
-          </DialogDescription>
-          <button
-            className="castiel-btn min-h-11 px-5"
-            onClick={() => setAuthOpen(false)}
-          >
-            Back to my request
-          </button>
-        </DialogContent>
-      </Dialog>
+      <FooterSection />
     </div>
   );
 }

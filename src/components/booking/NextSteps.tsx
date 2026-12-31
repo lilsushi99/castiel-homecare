@@ -48,16 +48,22 @@ const CARDS = [
     colors: ["#fff4f9", "#f2d7e9", "#dfa0ce", "#c1b5e7"],
   },
   {
-    title: "See the profile, confirm and pay",
-    text: "Get to know your cleaner before confirming your booking.",
+    title: "See the profile",
+    text: "Get to know your cleaner before confirming your visit.",
     tone: "violet",
     colors: ["#f5f3ff", "#d7cff5", "#a391dc", "#c0b4ef"],
   },
   {
-    title: "Your cleaner arrives",
-    text: "A knock at the door. A little more time for you.",
+    title: "Make payment",
+    text: "Review the confirmed price before paying for your clean.",
     tone: "teal",
     colors: ["#f1fafb", "#c4e7e6", "#71b9bc", "#b2ddd3"],
+  },
+  {
+    title: "Your cleaner arrives",
+    text: "A knock at the door. A little more time for you.",
+    tone: "amber",
+    colors: ["#fffaf0", "#f5e5bd", "#edc36a", "#f3d9a5"],
   },
 ];
 
@@ -73,7 +79,13 @@ class ShaderFallback extends Component<
     return this.state.failed ? null : this.props.children;
   }
 }
-function Gradient({ colors }: { colors: string[] }) {
+export function Gradient({
+  colors,
+  quiet = false,
+}: {
+  colors: string[];
+  quiet?: boolean;
+}) {
   const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
   useEffect(() => {
@@ -102,7 +114,7 @@ function Gradient({ colors }: { colors: string[] }) {
           <Suspense fallback={null}>
             <MeshGradient
               colors={colors}
-              speed={0}
+              speed={quiet ? 0 : 0.2}
               distortion={0.6}
               swirl={0.35}
               grainMixer={0.08}
@@ -209,7 +221,7 @@ function ProfileVisual() {
         <div className="profile-actions">
           <span>View profile</span>
           <span>
-            Confirm and pay
+            Review your cleaner
             <CreditCard size={13} />
           </span>
         </div>
@@ -277,13 +289,13 @@ export function NextSteps({ paused }: { paused: boolean }) {
             className={`process-card process-${card.tone}`}
             key={card.title}
           >
-            <Gradient colors={card.colors} />
             <div className="process-copy">
               <span className="square-tag" aria-hidden="true" />
               <h3>{card.title}</h3>
               <p>{card.text}</p>
             </div>
             <div className="process-visual" aria-hidden="true">
+              <Gradient colors={card.colors} quiet={!!reduced || paused} />
               {i === 0 ? (
                 <RequestVisual />
               ) : i === 1 ? (
@@ -292,6 +304,13 @@ export function NextSteps({ paused }: { paused: boolean }) {
                 <PairVisual />
               ) : i === 3 ? (
                 <ProfileVisual />
+              ) : i === 4 ? (
+                <div className="mini-payment floating-piece">
+                  <CreditCard size={30} />
+                  <strong>Your clean</strong>
+                  <span>Price: [CONFIRM]</span>
+                  <span className="mini-payment-action">Review payment</span>
+                </div>
               ) : (
                 <ArrivalVisual />
               )}

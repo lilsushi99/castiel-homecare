@@ -17,3 +17,44 @@ Exact previously installed Fontsource variable font files, now bundled in `app/f
 ## User-supplied composition references
 
 Saved under `docs/design/refs/next-build/`: `notifications-ref.png`, `phone-grass.png`, `avatars-ref.png`, `castiel-logo.png`, `footer-ref.png`, `cleaners-hero-ref.png`. These are supplied references for the deferred visual work, not licensed website photography. None was cropped into a website asset in Part 1. The supplied design PDF remains `docs/design/ai-design-kit.pdf`; its readable rules remain `UNVIBE.md`.
+
+## Parts 2–5: locally bundled editorial media
+
+The following Pexels/Unsplash photographs were obtained through image search and saved locally. The table uses the image's actual Pexels photo ID (search result landing pages sometimes pointed to a related item). No supplied composition screenshot was cropped into a photographic asset. Photos show stock models/interiors, not actual Castiel staff, customers or assignments; the UI labels example names accordingly. These services permit free use under their respective licences; do not imply model endorsement.
+
+Pexels licence: https://www.pexels.com/license/
+
+Unsplash licence: https://unsplash.com/license
+
+| Local file under `public/images/editorial/` | Source |
+| --- | --- |
+| phone-grass.jpg | https://unsplash.com/photos/iphone-on-grass-field-1HqfZSREk1E |
+| hills-sky.jpg | https://www.pexels.com/photo/37399448/ |
+| hill-source.jpg | https://www.pexels.com/photo/green-grass-field-under-blue-sky-4112378/ (Matteo Badini) |
+| front-hill.png | Local transparent foreground derived from `hill-source.jpg`, resized and masked into its own hill layer. |
+| cleaning-care.jpg | https://www.pexels.com/photo/6197046/ |
+| cleaner-home.jpg | https://www.pexels.com/photo/9462153/ |
+| cleaner-work.jpg | https://www.pexels.com/photo/8287264/ |
+| mary.jpg | https://www.pexels.com/photo/12403526/ |
+| james.jpg | https://www.pexels.com/photo/cheerful-young-black-man-smiling-at-camera-5984158/ |
+| titi.jpg | https://www.pexels.com/photo/6426695/ |
+| lola.jpg | https://www.pexels.com/photo/4699079/ |
+| dominion.jpg | https://www.pexels.com/photo/a-man-in-black-suit-smiling-while-looking-at-the-camera-7821736/ |
+| tammy.jpg | https://www.pexels.com/photo/9462161/ |
+| home-1.jpg | https://www.pexels.com/photo/36215272/ |
+| home-2.jpg | https://www.pexels.com/photo/35574723/ |
+| home-3.jpg | https://www.pexels.com/photo/35822328/ |
+| home-4.jpg | https://www.pexels.com/photo/bright-minimalist-living-room-with-sunlight-35395078/ |
+
+Image-search downloads are resized previews; some are only 500px wide. Replace with higher-resolution originals from the same pages for a full-resolution commercial launch. Direct downloads from the image/video hosts are blocked in this sandbox. The selected alternative phone photo does not include the reference's little white flowers; the exact Motion Mockups original was not purchased or reused. The Castiel lock screen is rendered in HTML/CSS over the actual phone photograph.
+
+### Original illustrations and brand
+
+- `public/images/avatars/{mary,james,titi}.png`: three original AI-generated clay-style avatar heads made for this build, not real people or photography. Generated individually and resized to 256×256 for the inline half-moon grouping. The supplied avatar grid was used only as a style reference, never cut up.
+- `public/brand/castiel-logo.png`: the actual logo supplied by the user (`image-4.png`), used with permission implicit in this request. `public/icon.png` is a resized version. No invented alternative mark.
+
+### Expectations video: download unavailable
+
+Selected footage: Tima Miroshnichenko, “People Cleaning a House”, Pexels: https://www.pexels.com/video/people-cleaning-a-house-6195513/ (20 seconds, free Pexels licence).
+
+The source page was verified, but downloading from `videos.pexels.com` failed with an outbound TLS/network error. **No fake or zero-byte `expectations.mp4` was created.** The page has a labelled placeholder and link to the selected source. Download the clip under its licence and save it as `public/videos/expectations.mp4`. The player is already wired for muted in-view playback, pause when out of view, reduced-motion manual playback, captions and sound toggling. `expectations.vtt` supplies an original visual-description caption track; review it against any replacement clip.

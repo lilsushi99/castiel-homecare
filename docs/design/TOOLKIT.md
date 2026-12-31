@@ -55,7 +55,7 @@ npm run dev                 # 0.0.0.0:3000 preview
 npm run lint                # existing project's TypeScript check
 npm run build
 npm test                    # Playwright interaction and responsive checks
-npx tsx scripts/capture-design.ts # Refresh the 1440px/390px screenshots and axe reports
+npx tsx scripts/capture-parts-2-5.ts # Current 1440px/390px screenshots and axe reports
 ```
 
 PDF extraction used a local ignored Python venv with pypdf. Screenshots and test results are documented in QA.md; generated browser reports stay ignored.
@@ -79,3 +79,16 @@ npx tsx scripts/diff-migration.ts
 Webpack is selected explicitly for consistent dev/production compilation with the existing shaders; Turbopack is not required. The `lint` name retains the project’s existing typecheck meaning (not an ESLint audit). Public deployment origin: `NEXT_PUBLIC_SITE_URL`. Never expose `GEMINI_API_KEY`. No browser API key is used.
 
 Official Next documentation reviewed through the GitHub API: [App Router server/client boundaries](https://github.com/vercel/next.js/blob/canary/docs/01-app/01-getting-started/05-server-and-client-components.mdx), [fonts](https://github.com/vercel/next.js/blob/canary/docs/01-app/01-getting-started/13-fonts.mdx), [images](https://github.com/vercel/next.js/blob/canary/docs/01-app/01-getting-started/12-images.mdx), and [allowedDevOrigins](https://github.com/vercel/next.js/blob/canary/docs/01-app/03-api-reference/05-config/01-next-config-js/allowedDevOrigins.mdx).
+
+## Parts 2–5 verification
+
+```sh
+npm run lint
+npm test
+npx tsx scripts/capture-parts-2-5.ts
+npm run build
+# With a production server already running:
+TEST_PRODUCTION=1 npx playwright test tests/production.spec.ts tests/booking.spec.ts tests/migration.spec.ts tests/site.spec.ts
+```
+
+The current booking flow supersedes the historical `capture-design.ts` and Part 1 comparison commands. Do not overwrite the migration baseline. Media provenance/download restrictions are in CREDITS.md; the missing video is deliberately a labelled placeholder, not a fabricated file.

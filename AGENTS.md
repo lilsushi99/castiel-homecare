@@ -2,9 +2,9 @@
 
 Before any UI work, read docs/design/DESIGN.md, TOOLKIT.md and the Unvibe rules. My written brief overrides them.
 
-Paths: `docs/design/TOOLKIT.md`, `docs/design/UNVIBE.md` (extracted from `docs/design/ai-design-kit.pdf`). Keep the approved homepage intact except changes explicitly requested. The Part 1 brief explicitly migrated Vite to Next.js App Router. Retain Next.js, the existing fonts, colours and components. Parts 2–5 are not implemented; do not start them unless requested.
+Paths: `docs/design/TOOLKIT.md`, `docs/design/UNVIBE.md` (extracted from `docs/design/ai-design-kit.pdf`). Keep the approved homepage intact except changes explicitly requested. The Part 1 brief explicitly migrated Vite to Next.js App Router. Retain Next.js, the existing fonts, colours and components. Parts 2–5 are implemented as a clearly labelled preview. See docs/design/PARTS-2-5.md for the current flow and limitations. Services remains unchanged.
 
-The booking flow is a local simulation. Never claim a production match without a real assigned cleaner. Do not implement authentication until requested. Do not send or log booking addresses or phone numbers. See `docs/design/QA.md` for verification and known integration boundaries.
+The booking flow is a local simulation. Never claim a production match without a real assigned cleaner. Authentication is an explicit credential-free mock for this preview, never a real session. Do not connect real authentication without a separate request. Do not send or log booking addresses or phone numbers. See `docs/design/QA.md` for verification and known integration boundaries.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

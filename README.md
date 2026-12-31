@@ -1,6 +1,6 @@
 # Castiel
 
-Next.js App Router, React, TypeScript and Tailwind CSS. The Part 1 migration preserves the existing homepage and booking flow; later redesign work is not implemented.
+Next.js App Router, React, TypeScript and Tailwind CSS. Parts 2–5 add the shared brand navigation/footer, refreshed homepage, staged booking preview, cleaner careers/application page and company/contact pages. Services is unchanged.
 
 ## Local development
 
@@ -25,6 +25,6 @@ Vercel uses the Next.js preset and `npm ci`. No SPA rewrites or `dist` output ar
 
 ## Safety and scope
 
-The booking flow is a local simulation; no booking, authentication, payment or outbound message service is connected. Production never claims a simulated match. Drafts stay in browser storage for 24 hours. Existing placeholder policies and absent intro-video placeholder remain explicit.
+The booking flow and login are explicit local simulations; no real booking, authentication, payment or outbound message service is connected. Production never claims a real assignment and never shows sample activity. Drafts stay in browser storage for 24 hours. Existing placeholder policies and absent intro-video placeholder remain explicit.
 
-Read [AGENTS.md](AGENTS.md), [design rules](docs/design/DESIGN.md), [toolkit](docs/design/TOOLKIT.md), [Unvibe](docs/design/UNVIBE.md), [asset provenance](docs/design/CREDITS.md) and the [Part 1 migration report](docs/design/MIGRATION-PART-1.md) before changing the UI.
+Read [AGENTS.md](AGENTS.md), [design rules](docs/design/DESIGN.md), [toolkit](docs/design/TOOLKIT.md), [Unvibe](docs/design/UNVIBE.md), [asset provenance](docs/design/CREDITS.md) and the [current Parts 2–5 report](docs/design/PARTS-2-5.md) before changing the UI.

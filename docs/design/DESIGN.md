@@ -2,7 +2,7 @@
 
 ## Quality bar
 
-A customer can request a cleaner one-handed, see exactly what they have shared, and correct it without starting again. The approved homepage remains unchanged apart from navigation.
+A customer can request a cleaner one-handed, see exactly what they have shared, and correct it without starting again. The Part 2–5 brief updates navigation, footer and named homepage sections. Services is preserved unchanged.
 
 ## Source of truth
 
@@ -27,7 +27,7 @@ Extracted from `src/index.css`, `src/App.tsx` and the existing components. Read 
 | --line         | #dfe4ec | Form and card edges         |
 | --danger       | #b42318 | Validation errors           |
 
-Other existing surfaces: service wash #eef3ff, about background #5258f2. New gradients are confined to the explicitly requested process illustrations; no gradient text or decorative step numbers.
+Other existing surfaces: service wash #eef3ff, about background #5258f2. Gradients are confined to the explicitly requested process illustrations, cleaner-career tiles and existing approved styling; no gradient text or decorative step numbers.
 
 ## Typography
 
@@ -62,8 +62,16 @@ Other existing surfaces: service wash #eef3ff, about background #5258f2. New gra
 
 ## Page composition
 
-Square blue pixels dissolve from the top into a centred heading. One illustrated room stage contains a real conversation (45%) and editable request ledger (55%). On phones the ledger becomes a compact collapsible strip above the conversation. The five process illustrations use a 3-column grid with a double-width fourth card. Reuse FAQ and footer, with booking-specific FAQ data.
+Square blue pixels dissolve from the top into a centred heading. One illustrated room stage contains a real conversation (45%) and editable request ledger (55%). On phones the ledger becomes a compact collapsible strip above the conversation. The six process illustrations use a 3-column, 2-row CSS-subgrid layout with equal cards and aligned title/gradient areas. Before matching ask only location, home, bedrooms, service and phone; run three 6-second stages, then show a mock account dialog and preview cleaner. Only after confirmation ask frequency (recurring only), date/time and contact preference. Prices and team size remain [CONFIRM] in src/lib/booking-config.ts. Reuse FAQ and footer, with booking-specific FAQ data.
 
 ## References
 
 `refs/pixels-ref.jpeg`, `headline-ref.png`, `panels-ref.png`, `chat-ref.png`, `cards-ref.png`. Borrow composition only, not artwork, wording or brands. The supplied PDF is `ai-design-kit.pdf`; the relevant rules are also readable in `UNVIBE.md`.
+
+## Parts 2–5 additions
+
+- Shared actual supplied Castiel logo, sticky glass navigation, solid black Sign in, Home, For cleaners hiring tag and real destinations. Footer has three link groups and a large white wordmark masked by a separate photographic hill layer.
+- `src/lib/settings.ts`: `showHeroIcons: false`; illustrative public activity is forcibly off in production. `activity-store.ts` stores only consented first name/coarse area in memory, never raw request fields.
+- About inline images use three original clay avatar illustrations and locally sourced rotating interior photographs. Subtle 5-second photo replacement and hover split; no motion for reduced-motion users.
+- Cleaner careers hero follows the asymmetrical three-column reference, with six tiles and flush-left name labels; all portrait identities are explicitly illustrative. Four gradient UI stories lead to a wide video/player placeholder and a preview-only application.
+- Body, form and focus colours retain the original AA tokens. Gradients, glass navigation and the specified violet grid are explicit brief exceptions to the Unvibe defaults. Fonts are retained for brand continuity.

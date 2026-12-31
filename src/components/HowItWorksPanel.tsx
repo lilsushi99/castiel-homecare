@@ -165,7 +165,7 @@ export function HowItWorksPanel({ active }: { active: boolean }) {
   return (
     <div
       className="relative h-full w-full overflow-hidden rounded-2xl bg-[#dbe5f7]"
-      role="tabpanel"
+      role="group"
       aria-label="How Castiel works"
     >
       {!imgFailed ? (
