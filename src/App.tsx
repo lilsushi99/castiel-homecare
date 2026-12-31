@@ -1,6 +1,7 @@
+import { Navbar } from "./components/Navbar";
 import { useState, KeyboardEvent } from "react";
-import { ChevronRight, ListChecks, Clock, Star, Menu, X } from "lucide-react";
-import { CastielMark, GoogleMark } from "./components/BrandMark";
+import { ChevronRight, ListChecks, Clock, Star } from "lucide-react";
+import { GoogleMark } from "./components/BrandMark";
 import { PixelGridBackground } from "./components/PixelGridBackground";
 import { HowItWorksPanel } from "./components/HowItWorksPanel";
 import { RecentBookingsPanel } from "./components/RecentBookingsPanel";
@@ -22,7 +23,6 @@ type ShowcaseTab = "how-it-works" | "recent-activities";
 
 export default function App() {
   const [activeTab, setActiveTab] = useState<ShowcaseTab>("how-it-works");
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [bookingOpen, setBookingOpen] = useState(false);
   const [selectedService, setSelectedService] = useState<ServiceKey>("standard");
   const [reviewsOpen, setReviewsOpen] = useState(false);
@@ -43,159 +43,8 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen overflow-x-hidden bg-[#f7f8fa] text-[#0f1620]">
-      {/* 1. NAVBAR */}
-      <header className="sticky top-0 z-40 bg-[#f7f8fa]/92 backdrop-blur-md">
-        <div className="mx-auto flex max-w-[1180px] items-center justify-between gap-8 px-5 py-3.5 sm:px-8">
-          <a
-            href="#top"
-            className="flex min-h-[44px] shrink-0 items-center gap-2.5 whitespace-nowrap text-[18px] font-semibold tracking-[-0.025em] text-[#0f1620]"
-          >
-            <CastielMark className="h-5 w-5" />
-            <span className="font-display">Castiel</span>
-          </a>
-
-          <nav
-            aria-label="Primary navigation"
-            className="hidden items-center gap-7 text-[14px] font-medium text-[#4a5462] md:flex"
-          >
-            <a
-              href="#services"
-              className="shrink-0 whitespace-nowrap transition-colors hover:text-[#0f1620]"
-            >
-              Find a cleaner
-            </a>
-            <a
-              href="#for-cleaners"
-              className="shrink-0 whitespace-nowrap transition-colors hover:text-[#0f1620]"
-            >
-              For cleaners
-            </a>
-            <a
-              href="#company"
-              className="shrink-0 whitespace-nowrap transition-colors hover:text-[#0f1620]"
-            >
-              Company
-            </a>
-            <button
-              type="button"
-              onClick={() => setActionModal("partner")}
-              className="shrink-0 cursor-pointer whitespace-nowrap transition-colors hover:text-[#0f1620]"
-            >
-              Become a partner
-            </button>
-          </nav>
-
-          <div className="flex items-center gap-2 shrink-0">
-            <button
-              type="button"
-              onClick={() => setActionModal("signin")}
-              className="hidden min-h-[44px] shrink-0 cursor-pointer whitespace-nowrap rounded-[9px] border border-[#dfe4ec] bg-white px-4 py-2 text-[14px] font-medium text-[#0f1620] transition-colors hover:bg-[#eef0f3] md:inline-flex md:items-center"
-            >
-              Sign in
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setMobileMenuOpen(true)}
-              aria-label="Open menu"
-              className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-[9px] border border-[#dfe4ec] bg-white text-[#0f1620] md:hidden"
-            >
-              <Menu className="h-5 w-5" />
-            </button>
-          </div>
-        </div>
-      </header>
-
-      {/* Mobile slide-over Sheet menu */}
-      {mobileMenuOpen && (
-        <div
-          className="fixed inset-0 z-50 flex justify-end bg-[#0f1620]/40 backdrop-blur-[2px] md:hidden"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Mobile navigation"
-          onClick={() => setMobileMenuOpen(false)}
-        >
-          <div
-            className="flex h-full w-[min(320px,86vw)] flex-col justify-between bg-white p-6 shadow-2xl"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div>
-              <div className="flex items-center justify-between">
-                <span className="flex items-center gap-2 font-display text-[18px] font-semibold text-[#0f1620]">
-                  <CastielMark className="h-5 w-5" />
-                  Castiel
-                </span>
-                <button
-                  type="button"
-                  onClick={() => setMobileMenuOpen(false)}
-                  aria-label="Close menu"
-                  className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-lg border border-[#e3e7ee] text-[#0f1620]"
-                >
-                  <X className="h-5 w-5" />
-                </button>
-              </div>
-
-              <nav className="mt-8 flex flex-col space-y-2 text-[16px] font-medium text-[#0f1620]">
-                <a
-                  href="#services"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="min-h-[44px] rounded-lg px-3 py-2.5 hover:bg-[#f7f8fa]"
-                >
-                  Find a cleaner
-                </a>
-                <a
-                  href="#for-cleaners"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="min-h-[44px] rounded-lg px-3 py-2.5 hover:bg-[#f7f8fa]"
-                >
-                  For cleaners
-                </a>
-                <a
-                  href="#company"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="min-h-[44px] rounded-lg px-3 py-2.5 hover:bg-[#f7f8fa]"
-                >
-                  Company
-                </a>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setMobileMenuOpen(false);
-                    setActionModal("partner");
-                  }}
-                  className="min-h-[44px] cursor-pointer rounded-lg px-3 py-2.5 text-left hover:bg-[#f7f8fa]"
-                >
-                  Become a partner
-                </button>
-              </nav>
-            </div>
-
-            <div className="space-y-3">
-              <button
-                type="button"
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  setActionModal("signin");
-                }}
-                className="min-h-[46px] w-full cursor-pointer rounded-[9px] border border-[#dfe4ec] bg-white px-4 py-2.5 text-[14.5px] font-medium text-[#0f1620]"
-              >
-                Sign in
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  openBooking("standard");
-                }}
-                className="castiel-btn min-h-[46px] w-full cursor-pointer px-4 py-2.5 text-[14.5px] font-medium"
-              >
-                Request a cleaner
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
+    <div className="min-h-screen overflow-x-clip bg-[#f7f8fa] text-[#0f1620]">
+      <Navbar onAction={setActionModal} />
 
       <main id="top">
         {/* 2. HERO SECTION */}

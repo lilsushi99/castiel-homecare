@@ -1,0 +1,90 @@
+# Find a cleaner — verification and handover
+
+Verified 2026-12-31 on branch `arena/14ff9e8c-castiel-homecare`.
+
+## Result
+
+- `/find-a-cleaner` is a lazy-loaded React/Vite page. A Vercel rewrite supports direct visits and reloads.
+- The homepage `<main>` source was compared with base commit `67f53dd7ab22634acc8ced8d499a5293ff3df4ca` and is byte-for-byte unchanged. FAQ and footer retain their original default rendering; optional props enable reuse on the new page.
+- The shared navbar is sticky, uses a 65% page-colour background with blur(16px) saturate(160%), and links to the new route. The home root uses overflow-x: clip rather than hidden so it does not become an unwanted sticky scroll ancestor. Mobile navigation now traps focus and restores it to its trigger.
+- The same approved Bricolage Grotesque and Outfit faces are self-hosted, not replaced. This removes the external font-CDN dependency.
+
+## Checks run
+
+| Check                                                                                         | Result                                                     |
+| --------------------------------------------------------------------------------------------- | ---------------------------------------------------------- |
+| `npm run lint` (existing TypeScript lint command)                                             | Passed                                                     |
+| `npm run build`                                                                               | Passed                                                     |
+| `npm test`                                                                                    | 13 passed; production-only test intentionally skipped here |
+| `TEST_PRODUCTION=1 TEST_BASE_URL=http://localhost:3001 npm test -- --grep 'production build'` | 1 passed against fresh built output                        |
+| Full-page axe WCAG 2 A/AA + 2.1 AA scans at 1440px and 390px                                  | No detected violations                                     |
+| In-progress request scans at both widths, expanded mobile summary, result dialog              | No detected violations                                     |
+| Page runtime errors during screenshot captures                                                | None                                                       |
+| Document widths at 1440px, 720px and 390px                                                    | Equal to viewport; no horizontal overflow                  |
+| `git diff --check` on authored files (excluding vendored `.agents` skills)                                                                            | Passed                                                     |
+
+`npm run preview -- --host 0.0.0.0 --port 3001` served the production verification. The regular dev preview remains on port 3000. The existing Vite config emits a non-blocking notice about its use of `__dirname` and a future config loader; this does not prevent building or serving.
+
+### Interaction coverage
+
+- Recurring and one-time requests, all three match stages, and both simulated outcomes.
+- Both WhatsApp and phone-call pending-result wording.
+- Each field type: restricted choices, street/area text, date and time of day, Nigerian and international phone validation.
+- Inline errors preserve typed input. Dates in the past, impossible dates, invalid phone numbers and unsupported choices are rejected.
+- Editing earlier answers preserves later answers. Moving away from recurring clears its frequency; moving back asks for frequency again.
+- Chat replies and request tiles both edit answers. Completed drafts reload into review rather than automatically submitting again.
+- Cancelling matching aborts it without a late popup.
+- Both account buttons display explicit placeholders and preserve the draft.
+- Draft persistence, expired/malformed storage, unavailable storage, and destructive clear confirmation.
+- Enter to send, next-question keyboard focus, focus trapping, Escape, mobile menu focus return, and visible focus indicators.
+- Reduced-motion static states; normal motion pause/play; CSS shader fallback when WebGL is unavailable.
+- Desktop and expanded mobile geometry checks ensure the chat header and composer stay inside the stage and tile values are not clipped.
+
+## Calculated contrast
+
+Relative-luminance WCAG contrast ratios (not visual guesses):
+
+| Foreground / background                                     | Ratio   |
+| ----------------------------------------------------------- | ------- |
+| Primary text #0f1620 / page #f7f8fa                         | 17.10:1 |
+| Supporting text #4a5462 / page #f7f8fa                      | 7.22:1  |
+| Placeholder #596779 / white                                 | 5.77:1  |
+| Customer reply #223978 / #e1eafe                            | 9.04:1  |
+| Error #b42318 / white                                       | 6.57:1  |
+| White / lightest primary-button blue #3d57e3                | 5.72:1  |
+| Input/choice boundary #8091aa / white                       | 3.21:1  |
+| Input/choice boundary #8091aa / #fafcff                     | 3.12:1  |
+| Focus #2c46d1 / #edf2fc                                     | 6.44:1  |
+| Navbar #243044 / worst-case glass over black #a1a1a3        | 5.15:1  |
+| Active navbar #152b93 / worst-case glass over black #a1a1a3 | 4.53:1  |
+
+Body copy passes 4.5:1; necessary new input boundaries and focus rings pass 3:1. Decorative miniature UI inside the process illustrations is hidden from assistive technology and is not an interactive control. Empty tile faintness comes from surfaces, not illegible labels. Booking control targets are at least 44px high on mobile. The approved footer is reused unchanged.
+
+## Screenshots
+
+In `docs/design/screenshots/`:
+
+- `find-a-cleaner-1440.png` and `find-a-cleaner-390.png`: complete pages with all five Paper MeshGradient canvases loaded.
+- `find-a-cleaner-1440-top.png` and `find-a-cleaner-390-top.png`: initial viewports.
+- `find-a-cleaner-1440-in-progress.png`: live request with five answers and date picker.
+- `find-a-cleaner-390-in-progress.png`: expanded, scrollable mobile summary with visible values and date controls.
+- `find-a-cleaner-matched-demo.png`: simulated match modal and account placeholders.
+- `checks.json`: axe, runtime-error and overflow results from the capture run.
+
+Regenerate while the dev server runs:
+
+```sh
+npx tsx scripts/capture-design.ts
+```
+
+The installed upstream skill sources are preserved byte-for-byte with their lock file. Their existing trailing whitespace/Windows line endings are excluded from the authored-code whitespace check.
+
+## Integration boundaries and limitations
+
+1. **Matching is simulated.** `src/lib/booking.ts::requestMatch()` is the single replacement point. The development preview exposes both outcomes under Demo controls. Production always returns pending and cannot display a simulated match. Replace this with a backend assignment response before accepting real bookings; only a real assigned cleaner may produce a production matched result.
+2. **No authentication or payment implementation.** Log in and Create account intentionally remain placeholders. No cleaner identity is displayed. The process-card profile/pay controls are non-interactive illustrations.
+3. **No requests or follow-up messages are sent.** The result explicitly says so. All booking data stays in localStorage under `castiel.booking.v1`, with a 24-hour draft lifetime, guarded parsing and a Clear request action. Nothing personal is put in URLs or logs. Future authentication can resume via `readDraft()` on the same browser/origin; integrate server-side drafts and consent/retention rules before launch.
+4. **Unknown policies remain `[CONFIRM]`.** Coverage, supplies, payment, cancellation and response-time policies need business confirmation. No delivery-time guarantees or cleaner identities were invented.
+5. **Network restrictions:** ui.shadcn.com and the Playwright browser CDN are blocked here. The requested primitives were installed from the official shadcn GitHub source instead of its registry CLI; Chromium came from the npm-distributed test package. All five requested skills were installed. See TOOLKIT.md for exact commands and sources.
+6. **Testing scope:** automated Chromium checks and visual screenshot review, not a physical iPhone/Android, Safari/Firefox matrix or live screen-reader session. Automated accessibility checks are useful but do not replace an assistive-technology review.
+7. **No deployment or push requested/performed.** Changes are committed locally on the fixed Arena branch. The existing npm scripts and Vercel build configuration are ready for a later deployment.

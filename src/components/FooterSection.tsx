@@ -8,10 +8,12 @@ export function FooterSection({
   onRequestCleaner,
   onBecomeCleaner,
   onContact,
+  homeLinkPrefix = "",
 }: {
   onRequestCleaner: () => void;
   onBecomeCleaner: () => void;
   onContact: () => void;
+  homeLinkPrefix?: string;
 }) {
   return (
     <footer className="overflow-hidden bg-[#f7f8fa]">
@@ -68,22 +70,22 @@ export function FooterSection({
               <h3 className="text-[13.5px] font-semibold text-[#0f1620]">Services</h3>
               <ul className="mt-3.5 space-y-2.5 text-[13.5px] text-[#4a5462]">
                 <li>
-                  <a href="#services" className="hover:text-[#0f1620]">
+                  <a href={`${homeLinkPrefix}#services`} className="hover:text-[#0f1620]">
                     Recurring cleaning
                   </a>
                 </li>
                 <li>
-                  <a href="#services" className="hover:text-[#0f1620]">
+                  <a href={`${homeLinkPrefix}#services`} className="hover:text-[#0f1620]">
                     One-time cleaning
                   </a>
                 </li>
                 <li>
-                  <a href="#services" className="hover:text-[#0f1620]">
+                  <a href={`${homeLinkPrefix}#services`} className="hover:text-[#0f1620]">
                     Deep cleaning
                   </a>
                 </li>
                 <li>
-                  <a href="#services" className="hover:text-[#0f1620]">
+                  <a href={`${homeLinkPrefix}#services`} className="hover:text-[#0f1620]">
                     Move-in / move-out
                   </a>
                 </li>
@@ -103,7 +105,7 @@ export function FooterSection({
                   </button>
                 </li>
                 <li>
-                  <a href="#how-it-works" className="hover:text-[#0f1620]">
+                  <a href={`${homeLinkPrefix}#how-it-works`} className="hover:text-[#0f1620]">
                     How matching works
                   </a>
                 </li>
@@ -123,7 +125,7 @@ export function FooterSection({
               <h3 className="text-[13.5px] font-semibold text-[#0f1620]">Company</h3>
               <ul className="mt-3.5 space-y-2.5 text-[13.5px] text-[#4a5462]">
                 <li>
-                  <a href="#company" className="hover:text-[#0f1620]">
+                  <a href={`${homeLinkPrefix}#company`} className="hover:text-[#0f1620]">
                     About
                   </a>
                 </li>
